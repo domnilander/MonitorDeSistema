@@ -175,7 +175,7 @@ src-tauri/src/
 └── specs.rs             hardware inventory (WMI)
 tools/capture.mjs        renders the screenshots in docs/images
 tools/share-card.mjs     renders the shareable card example
-tools/render-icons.mjs   renders app, frontend and kHeart icons from SVG sources
+tools/render-icons.mjs   copies the selected PNG logo and renders the kHeart icon
 ```
 
 To refresh the screenshots, run `npx vite` and then `node tools/capture.mjs en` and `node tools/share-card.mjs en`. The pages run on sample data in the browser, not on your PC's.

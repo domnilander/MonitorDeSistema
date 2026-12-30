@@ -1,11 +1,11 @@
-// Renders the icons from the SVG sources in assets/.
-//   heart-icon.png  512x512 full square for kHeart (no margin, no corners)
-//   assets/icon.png 1024x1024 app tile, the source for `npx tauri icon assets/icon.png`
-//   public/icon.png 256x256 frontend favicon and in-app brand mark
+// Copies the normalized, user-selected app logo from assets/ and renders kHeart from SVG.
+//   assets/monitor-de-sistema-logo-normalized.png  PNG-compatible selected logo
+//   assets/icon.png  app tile source for `npx tauri icon assets/icon.png`
+//   public/icon.png  frontend favicon and in-app brand mark
 // Uses the root dev dependency @resvg/resvg-js; install with `npm install` from the repo root.
 
 import { createRequire } from "node:module";
-import { readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 
 const require = createRequire(new URL("../package.json", import.meta.url));
 const { Resvg } = require("@resvg/resvg-js");
@@ -16,5 +16,7 @@ const render = (svg, size, out) => {
 };
 
 render("assets/heart-icon.svg", 512, "heart-icon.png");
-render("assets/icon.svg", 1024, "assets/icon.png");
-render("assets/icon.svg", 256, "public/icon.png");
+copyFileSync("assets/monitor-de-sistema-logo-normalized.png", "assets/icon.png");
+console.log("ok  assets/icon.png");
+copyFileSync("assets/monitor-de-sistema-logo-normalized.png", "public/icon.png");
+console.log("ok  public/icon.png");

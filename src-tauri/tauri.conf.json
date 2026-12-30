@@ -61,11 +61,11 @@
       "nsis"
     ],
     "icon": [
-      "icons/monitor-de-sistema/32x32.png",
-      "icons/monitor-de-sistema/128x128.png",
-      "icons/monitor-de-sistema/128x128@2x.png",
-      "icons/monitor-de-sistema/icon.ico",
-      "icons/monitor-de-sistema/icon.png"
+      "icons/monitor-de-sistema-logo/32x32.png",
+      "icons/monitor-de-sistema-logo/128x128.png",
+      "icons/monitor-de-sistema-logo/128x128@2x.png",
+      "icons/monitor-de-sistema-logo/icon.ico",
+      "icons/monitor-de-sistema-logo/icon.png"
     ],
     "windows": {
       "nsis": {
