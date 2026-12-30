@@ -67,19 +67,15 @@
       "icons/icon.ico",
       "icons/icon.png"
     ],
-    "resources": {
-      "pawnio/PawnIO_setup.exe": "PawnIO_setup.exe"
-    },
     "windows": {
       "nsis": {
-        "installerHooks": "./windows/hooks.nsh",
         "languages": [
           "PortugueseBR",
           "English",
           "Spanish"
         ],
         "displayLanguageSelector": false,
-        "installMode": "perMachine"
+        "installMode": "currentUser"
       }
     }
   }

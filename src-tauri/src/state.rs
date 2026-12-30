@@ -70,7 +70,7 @@ impl Default for Settings {
             log_csv: false,
             mini_pinned: false,
             mini_pos: None,
-            api_enabled: true,
+            api_enabled: false,
             tariff: 0.78938,
             tax_pct: 23.0,
             flag: "verde".into(),

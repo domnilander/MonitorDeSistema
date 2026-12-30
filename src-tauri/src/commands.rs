@@ -10,7 +10,7 @@ use crate::categories::{self, Category};
 use crate::monitor::{HistPoint, Snapshot};
 use crate::state::{Settings, Shared};
 use crate::energy::Bucket;
-use crate::{cputemp, elevate, shell, specs};
+use crate::{shell, specs};
 
 type S<'a> = State<'a, Arc<Shared>>;
 
@@ -23,11 +23,6 @@ pub struct Initial {
     categories: Vec<Category>,
     autostart: bool,
     api_port: u16,
-    /// Running as administrator (CPU sensors available).
-    elevated: bool,
-    /// The elevated logon task exists.
-    admin_mode: bool,
-    pawnio: bool,
 }
 
 #[tauri::command]
@@ -38,11 +33,8 @@ pub fn initial(app: AppHandle, s: S) -> Initial {
         history: s.history.lock().iter().copied().collect(),
         settings: s.settings.lock().clone(),
         categories: s.categories.lock().clone(),
-        autostart: if elevate::task_exists() { elevate::task_enabled() } else { app.autolaunch().is_enabled().unwrap_or(false) },
+        autostart: app.autolaunch().is_enabled().unwrap_or(false),
         api_port: crate::server::PORT,
-        elevated: elevate::is_elevated(),
-        admin_mode: elevate::task_exists() && elevate::task_points_here(),
-        pawnio: cputemp::installed(),
     }
 }
 
@@ -66,10 +58,6 @@ pub fn set_settings(app: AppHandle, s: S, settings: Settings) {
 
 #[tauri::command]
 pub fn set_autostart(app: AppHandle, on: bool) -> Result<(), String> {
-    // In admin mode the logon task is what starts kMonitor.
-    if elevate::task_exists() {
-        return if elevate::set_task_enabled(on) { Ok(()) } else { Err("não consegui mudar a tarefa agendada".into()) };
-    }
     let a = app.autolaunch();
     if on { a.enable() } else { a.disable() }.map_err(|e| e.to_string())
 }
@@ -180,34 +168,6 @@ pub fn energy_report(s: S) -> EnergyReport {
         hours: e.hours(),
         month_categories: e.categories(&now.format("%Y-%m").to_string()),
         today_categories: e.categories(&now.format("%Y-%m-%d").to_string()),
-    }
-}
-
-/// Turns on CPU temperature: needs PawnIO installed and kMonitor running as administrator.
-#[tauri::command]
-pub fn enable_cpu_sensors(app: AppHandle, s: S) -> Result<(), String> {
-    if !cputemp::installed() {
-        return Err("nodriver".into());
-    }
-    s.energy.lock().save();
-    // The logon task replaces the normal autostart entry.
-    let _ = app.autolaunch().disable();
-    elevate::enable_admin_mode()
-}
-
-#[tauri::command]
-pub fn disable_admin_mode(app: AppHandle) -> bool {
-    let ok = elevate::disable_admin_mode();
-    if ok {
-        let _ = app.autolaunch().enable();
-    }
-    ok
-}
-
-#[tauri::command]
-pub fn open_url(url: String) {
-    if url.starts_with("https://") {
-        let _ = Command::new("explorer").arg(url).spawn();
     }
 }
 

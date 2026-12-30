@@ -16,7 +16,7 @@ use crate::categories::{self, Category};
 use crate::gpu::{GpuReader, Pdh};
 use crate::state::Shared;
 use crate::energy::{Power, Share};
-use crate::{cputemp, tray};
+use crate::tray;
 
 #[derive(Serialize, Clone, Default)]
 #[serde(rename_all = "camelCase")]
@@ -30,8 +30,6 @@ pub struct Cpu {
     pub physical: usize,
     pub temp: Option<f32>,
     pub power: Option<f32>,
-    pub ccd_temps: Vec<f32>,
-    pub temp_status: cputemp::Status,
 }
 
 #[derive(Serialize, Clone, Default)]
@@ -225,8 +223,6 @@ fn run(app: AppHandle, shared: Arc<Shared>, rx: mpsc::Receiver<()>) {
     // Latest category load, reused for energy attribution between process scans.
     let mut last_groups: Vec<Group> = Vec::new();
     let mut tick = 0u64;
-    let mut sensors: Result<cputemp::Reader, cputemp::Status> = cputemp::Reader::open();
-    let mut sensor_retry = 0u32;
 
     loop {
         let detail = visible(&app, "main");
@@ -244,18 +240,6 @@ fn run(app: AppHandle, shared: Arc<Shared>, rx: mpsc::Receiver<()>) {
                 p.value(c).map(|pct| (base_mhz as f64 * pct / 100.0) as u32).unwrap_or(base_mhz)
             }
             _ => base_mhz,
-        };
-
-        // PawnIO may be installed while kMonitor runs; look again now and then.
-        if let Err(st) = &sensors {
-            sensor_retry += 1;
-            if *st == cputemp::Status::NoDriver && sensor_retry % 30 == 0 && cputemp::installed() {
-                sensors = cputemp::Reader::open();
-            }
-        }
-        let (cpu_temp, ccd_temps, cpu_power, temp_status) = match &mut sensors {
-            Ok(r) => (r.tctl(), r.ccds(), r.package_power(), cputemp::Status::Ok),
-            Err(st) => (None, Vec::new(), None, *st),
         };
 
         let gs = gpu.sample();
@@ -342,10 +326,9 @@ fn run(app: AppHandle, shared: Arc<Shared>, rx: mpsc::Receiver<()>) {
             base_mhz,
             threads,
             physical,
-            temp: cpu_temp,
-            power: cpu_power,
-            ccd_temps,
-            temp_status,
+            // Windows does not expose CPU temperature/power through the safe, unprivileged APIs used here.
+            temp: None,
+            power: None,
         };
         let mem = Mem {
             used: sys.used_memory(),
@@ -381,7 +364,7 @@ fn run(app: AppHandle, shared: Arc<Shared>, rx: mpsc::Receiver<()>) {
         // Power at the wall: measured parts, estimated parts, PSU losses and the monitor.
         let (cpu_w, cpu_measured) = match cpu.power {
             Some(w) => (w, true),
-            // No sensor: idle around 25 W, roughly 1.6 W per % of load on a 16-core Ryzen.
+            // Estimated from load only; this is not a hardware measurement.
             None => (25.0 + cpu.usage * 1.6, false),
         };
         let gpu_w: f32 = gpus.iter().filter_map(|g| g.power).sum();

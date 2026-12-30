@@ -3,7 +3,7 @@ import { listen } from "@tauri-apps/api/event";
 import { useEffect, useState } from "react";
 import { locale, resolveLang, setLang } from "./i18n";
 
-export type Cpu = { name: string; usage: number; cores: number[]; mhz: number; baseMhz: number; threads: number; physical: number; temp: number | null; power: number | null; ccdTemps: number[]; tempStatus: "ok" | "noDriver" | "needsAdmin" | "unsupported" };
+export type Cpu = { name: string; usage: number; cores: number[]; mhz: number; baseMhz: number; threads: number; physical: number; temp: number | null; power: number | null };
 export type Mem = { used: number; total: number; swapUsed: number; swapTotal: number };
 export type Gpu = {
   name: string; usage: number; vramUsed: number; vramTotal: number; temp: number | null; power: number | null; powerLimit: number | null;
@@ -29,7 +29,6 @@ export type EnergyReport = {
 };
 type Initial = {
   snapshot: Snapshot | null; history: HistPoint[]; settings: Settings; categories: Category[]; autostart: boolean; apiPort: number;
-  elevated: boolean; adminMode: boolean; pawnio: boolean;
 };
 
 export const OTHER: Category = { id: "other", name: "Outros apps", color: "#8e8e93", icon: "app", patterns: [] };
@@ -52,9 +51,6 @@ export const api = {
   energy: () => invoke<EnergyReport>("energy_report"),
   exportEnergy: () => invoke<string>("export_energy"),
   savePng: (bytes: Uint8Array, name: string) => invoke<string>("save_png", { bytes: Array.from(bytes), name }),
-  enableCpuSensors: () => invoke("enable_cpu_sensors"),
-  disableAdminMode: () => invoke<boolean>("disable_admin_mode"),
-  openUrl: (url: string) => invoke("open_url", { url }),
 };
 
 const HISTORY = 300;
@@ -67,7 +63,6 @@ export function useMonitor() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [autostart, setAutostartState] = useState(false);
   const [apiPort, setApiPort] = useState(0);
-  const [sys, setSys] = useState({ elevated: false, adminMode: false, pawnio: false });
 
   useEffect(() => {
     let alive = true;
@@ -79,7 +74,6 @@ export function useMonitor() {
       setCategories(i.categories);
       setAutostartState(i.autostart);
       setApiPort(i.apiPort);
-      setSys({ elevated: i.elevated, adminMode: i.adminMode, pawnio: i.pawnio });
     });
     // The other window (main or mini) changed a setting, such as the language.
     const unSettings = listen<Settings>("settings", (e) => setSettingsState(e.payload));
@@ -101,7 +95,7 @@ export function useMonitor() {
 
   const setSettings = (s: Settings) => { setSettingsState(s); api.setSettings(s); };
   const setAutostart = (on: boolean) => { setAutostartState(on); api.setAutostart(on).catch(() => setAutostartState(!on)); };
-  return { snap, hist, settings, setSettings, categories, setCategories, autostart, setAutostart, apiPort, sys };
+  return { snap, hist, settings, setSettings, categories, setCategories, autostart, setAutostart, apiPort };
 }
 
 export function mainGpu(s: Snapshot | null): Gpu | undefined {

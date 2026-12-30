@@ -28,7 +28,7 @@ $gpuReg = Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e9
   cpu = [pscustomobject]@{
     name = $p.Name.Trim(); maker = $p.Manufacturer; cores = $p.NumberOfCores; threads = $p.NumberOfLogicalProcessors
     maxMhz = $p.MaxClockSpeed; l2Kb = $p.L2CacheSize; l3Kb = $p.L3CacheSize; socket = $p.SocketDesignation
-    virtualization = $p.VirtualizationFirmwareEnabled; id = $p.ProcessorId
+    virtualization = $p.VirtualizationFirmwareEnabled
   }
   board = [pscustomobject]@{
     maker = $bb.Manufacturer; product = $bb.Product; version = $bb.Version

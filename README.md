@@ -22,7 +22,7 @@
   <a href="#features"><b>Features</b></a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#get-started">Get started</a> ·
-  <a href="#cpu-temperature-and-power">CPU temperature</a> ·
+  <a href="#cpu-data-and-safety">CPU support</a> ·
   <a href="#energy-cost">Energy cost</a> ·
   <a href="#stream-deck">Stream Deck</a> ·
   <a href="README.pt-BR.md">Português</a>
@@ -45,8 +45,8 @@
       A Rust core and a native WebView, about 4 MB installed. With every window closed it reads only the totals, every 2 seconds.
     </td>
     <td width="25%" valign="top">
-      <h3>🌡️ Real sensors</h3>
-      GPU usage per process like Task Manager, NVIDIA temperature, power and clocks, and Ryzen CPU temperature and power through the signed PawnIO driver.
+      <h3>🖥️ Intel and AMD x64</h3>
+      CPU usage, frequency, memory and processes use standard Windows APIs; GPU sensors are available when supported by the vendor driver.
     </td>
     <td width="25%" valign="top">
       <h3>⚡ What it costs</h3>
@@ -120,7 +120,7 @@ To add a language, add a dictionary to [`src/locales.ts`](src/locales.ts) keyed 
  │   ├─ sysinfo ............ CPU per core, memory, processes                 │
  │   ├─ PDH counters ....... GPU usage and VRAM per process (like Task Mgr)  │
  │   ├─ DXGI + NVML ........ graphics cards, temperature, power, clocks, fan │
- │   ├─ PawnIO (optional) .. Ryzen Tctl, per-CCD temperatures, RAPL power    │
+ │   ├─ Windows APIs ....... CPU usage/frequency, memory and processes       │
  │   └─ categories ......... name / path rules, helpers inherit their parent │
  │                                                                           │
  │  energy.json ◀─ Wh per hour, per day and per category                     │
@@ -129,45 +129,36 @@ To add a language, add a dictionary to [`src/locales.ts`](src/locales.ts) keyed 
  └───────────────────────────────────────────────────────────────────────────┘
 ```
 
-Everything stays on your PC. The only network listener is the local API for the Stream Deck plugin, bound to `127.0.0.1`.
+Everything stays on your PC. The optional local API for the Stream Deck plugin is disabled by default; when enabled, it binds only to `127.0.0.1`.
 
 ## Get started
 
-**Install:** download [**kMonitor_0.1.0_x64-setup.exe**](https://github.com/Kromaverso/k-monitor/releases/latest/download/kMonitor_0.1.0_x64-setup.exe) from the [latest release](https://github.com/Kromaverso/k-monitor/releases/latest) and run it. It installs to `Program Files` (Windows asks for administrator once) and offers to install PawnIO at the end (see below). The installer isn't code-signed yet, so SmartScreen may warn you: click **More info → Run anyway**.
+This repository does not yet publish a signed installer. The project is configured to build a per-user NSIS installer for Windows 11 x64 (Intel/AMD), without requesting elevation. After running the `Windows installer` workflow, download the `kMonitor-windows-x64-nsis` artifact from that GitHub Actions run. Compare the included `.sha256` sidecar with the installer to detect accidental corruption; a hash is not a code signature, so also verify the source and Actions run before opening it.
+
+When upgrading from an older kMonitor build that used an elevated scheduled task, uninstall that old build in Windows Settings → Apps, then check Task Scheduler and remove the `kMonitor` task if it remains (this may require administrator approval). The new per-user installer intentionally does not silently modify an existing elevated task.
 
 The Stream Deck plugin is in the same release: [**kMonitor.streamDeckPlugin**](https://github.com/Kromaverso/k-monitor/releases/latest/download/kMonitor.streamDeckPlugin).
 
-**Build from source** on Windows 10 or 11 with [Rust](https://rustup.rs/), [Node.js](https://nodejs.org/) 20 or newer and the WebView2 runtime (built into Windows 11):
+**Build from source** on Windows 11 x64 with [Rust](https://rustup.rs/), [Node.js](https://nodejs.org/) 20 or newer and the WebView2 runtime:
 
 ```bash
-git clone https://github.com/Kromaverso/k-monitor.git
-cd k-monitor
+git clone https://github.com/domnilander/MonitorDeSistema.git
+cd MonitorDeSistema
 npm install
 npm run tauri dev      # run the app
 npm run tauri build    # build the installer into src-tauri/target/release/bundle/nsis
 ```
 
-`npm run tauri build` downloads the official PawnIO installer on the first build and checks its SHA-256 before bundling it.
+The installer is a user-level NSIS package; it does not bundle or install a kernel driver and does not register an elevated scheduled task. The mini monitor is the desktop widget: open it from the tray or in Settings, then pin and drag it.
 
-The glass backdrop needs Windows 11. On Windows 10 the app works the same, without the blur.
+## CPU data and safety
 
-## CPU temperature and power
-
-Windows doesn't give the temperature or power of Ryzen processors to regular programs: reading them needs a kernel driver. kMonitor uses [PawnIO](https://pawnio.eu), a free, open-source and signed driver (the same one LibreHardwareMonitor uses), with its official `AMDFamily17` module.
-
-1. Install PawnIO, either from the kMonitor installer or from pawnio.eu.
-2. In **Settings → CPU sensors**, click **Turn on** and confirm the Windows prompt.
-
-kMonitor then registers a scheduled task that starts it as administrator at logon, so Windows doesn't ask again. Opening kMonitor normally hands over to that task. **Turn off** removes it, and so does uninstalling.
-
-The task only ever starts a kMonitor under `Program Files`, which only administrators can change. A copy anywhere else could be swapped by any program running as you, so kMonitor refuses to turn on admin mode from there.
-
-Supported: AMD Ryzen, Zen 1 to Zen 5. Everything else in kMonitor works without PawnIO.
+CPU usage, logical cores and frequency are available for Intel and AMD x64 through standard Windows APIs. This build intentionally does not install kernel drivers or request administrator rights, so measured CPU temperature and package power are not provided. Energy use of the CPU is an estimate based on load, not a sensor measurement. GPU sensor availability depends on the installed vendor driver.
 
 ## Energy cost
 
-- **What's measured:** the GPU (NVIDIA driver) and, with PawnIO, the CPU package (RAPL).
-- **What's estimated:** the CPU without PawnIO, and the rest of the PC (motherboard, memory, disks, fans) as a fixed wattage. Everything is converted to power at the wall with your PSU efficiency, plus your displays if you add them.
+- **What's measured:** GPU sensors available through vendor drivers, as well as CPU load and frequency.
+- **What's estimated:** CPU power from load, and the rest of the PC as a fixed wattage. This is not a replacement for a wall power meter.
 - **By category:** CPU energy goes to categories by their share of CPU load, GPU energy by their share of GPU load. What no app uses (idle, motherboard, displays) is the **PC baseline**.
 - **Tariff:** comes set for São Paulo (Enel SP, B1 residential, ANEEL REH 3.596/2026) with the monthly tariff flag and taxes, and every value is editable.
 - **Storage:** `%APPDATA%\com.kromaverso.kmonitor\energy.json`, every hour kept (about 1 MB a year). **Export spreadsheet** writes three CSVs to `Documents\kMonitor`.
@@ -178,7 +169,7 @@ Supported: AMD Ryzen, Zen 1 to Zen 5. Everything else in kMonitor works without 
   <img alt="Stream Deck keys: CPU and GPU load and temperature, RAM, VRAM, GPU power, a graph and dual rings" src="docs/images/streamdeck.png" width="620">
 </p>
 
-The plugin in [`streamdeck/`](streamdeck) shows live gauges on your keys: CPU or GPU load and temperature, both at once in two rings, RAM, VRAM, GPU power or the whole PC's power, as a gauge or a 40-second graph. Pressing a key opens kMonitor or the mini monitor. It reads kMonitor's local API, so kMonitor must be running (the tray is enough).
+The plugin in [`streamdeck/`](streamdeck) shows live gauges on your keys: CPU or GPU load and temperature, both at once in two rings, RAM, VRAM, GPU power or the whole PC's power, as a gauge or a 40-second graph. Pressing a key opens kMonitor or the mini monitor. It reads kMonitor's local API, which is disabled by default and can be enabled in Settings.
 
 ```bash
 cd streamdeck
@@ -203,10 +194,8 @@ src/                     React UI (main window and mini monitor)
 src-tauri/src/
 ├── monitor.rs           the sampler
 ├── gpu.rs               PDH, DXGI and NVML
-├── cputemp.rs           PawnIO: Tctl, CCD temperatures, RAPL
 ├── categories.rs        default categories and matching
 ├── energy.rs            energy log, split and CSV export
-├── elevate.rs           admin mode through a scheduled task
 ├── server.rs            local API for the Stream Deck
 ├── shell.rs, tray.rs    windows, tray menu and live tray icon
 └── specs.rs             hardware inventory (WMI)
@@ -222,11 +211,10 @@ To refresh the screenshots, run `npx vite` and then `node tools/capture.mjs en` 
 
 - Nothing leaves your PC. There's no account, telemetry or update check.
 - The local API answers only on `127.0.0.1` and only to local programs: it refuses any request from a web browser and any `Host` other than this PC, so websites can't read it or open kMonitor's windows. It can be turned off in Settings.
-- Admin mode runs only the copy in `Program Files` (see [CPU temperature](#cpu-temperature-and-power)).
 - The shareable card leaves out the PC name, network and serial numbers.
 
 ---
 
 <p align="center">
-  <sub>Made by <a href="https://github.com/Kromaverso">Kromaverso</a>. CPU sensors by <a href="https://pawnio.eu">PawnIO</a> (namazso). Stream Deck is a trademark of Elgato (Corsair); kMonitor is not affiliated with Elgato.</sub>
+  <sub>Made by <a href="https://github.com/Kromaverso">Kromaverso</a>. Stream Deck is a trademark of Elgato (Corsair); kMonitor is not affiliated with Elgato.</sub>
 </p>

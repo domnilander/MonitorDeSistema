@@ -68,7 +68,7 @@ fn handle(mut s: TcpStream, shared: &Shared, app: &AppHandle) {
     let path = req.split_whitespace().nth(1).unwrap_or("");
     let (status, body) = if !trusted(&req) {
         ("403 Forbidden", json!({ "error": "forbidden" }).to_string())
-    } else if path == "/v1/stats" && !shared.settings.lock().api_enabled {
+    } else if path.starts_with("/v1/") && !shared.settings.lock().api_enabled {
         ("503 Service Unavailable", json!({ "error": "API desativada no kMonitor" }).to_string())
     } else if path == "/v1/stats" {
         ("200 OK", stats(shared).to_string())

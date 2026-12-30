@@ -40,7 +40,7 @@ function snapshot(): Any {
   const usage = cores.reduce((a, b) => a + b, 0) / cores.length;
   return {
     t: now,
-    cpu: { name: "AMD Ryzen 9 9950X3D 16-Core Processor", usage, cores, mhz: 5320, baseMhz: 4300, threads: 32, physical: 16, temp: 71.5, power: 142, ccdTemps: [69.8, 64.1], tempStatus: "ok" },
+    cpu: { name: "Intel(R) Core(TM) i7-14700K", usage, cores, mhz: 5320, baseMhz: 4300, threads: 32, physical: 20, temp: null, power: null },
     mem: { used: 38.6e9, total: 66.19e9, swapUsed: 6.2e9, swapTotal: 18e9 },
     gpus: [
       { name: "NVIDIA GeForce RTX 5070 Ti", usage: 64, vramUsed: 11.8e9, vramTotal: 16.77e9, temp: 63, power: 214, powerLimit: 300, clock: 2805, memClock: 13801, fan: 46, engines: [["3D", 64], ["Compute", 21], ["Copy", 6], ["VideoEncode", 4]] },
@@ -49,7 +49,7 @@ function snapshot(): Any {
     groups: [...groups.values()].sort((a, b) => b.cpu + b.gpu - (a.cpu + a.gpu)),
     procs: list,
     peak: { cpu: 92, gpu: 99, cpuTemp: 84, gpuTemp: 71, gpuPower: 288, mem: 41e9 },
-    power: { cpu: 142, cpuMeasured: true, gpu: 214, rest: 55, monitor: 0, wall: 457 },
+    power: { cpu: 142, cpuMeasured: false, gpu: 214, rest: 55, monitor: 0, wall: 457 },
   };
 }
 
@@ -109,7 +109,7 @@ export function installCaptureMocks(lang: string) {
     tariff: 0.78938, taxPct: 23, flag: "verde", baseWatts: 55, psuEff: 0.9, monitorWatts: 0, location: "São Paulo, SP · Enel SP", language: lang,
   };
   const reply: Record<string, () => unknown> = {
-    initial: () => ({ snapshot: snapshot(), history, settings, categories, autostart: true, apiPort: 47615, elevated: true, adminMode: true, pawnio: true }),
+    initial: () => ({ snapshot: snapshot(), history, settings, categories, autostart: true, apiPort: 47615 }),
     energy_report: energy,
     hardware_specs: () => specs,
   };

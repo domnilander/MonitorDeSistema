@@ -8,9 +8,6 @@ streamdeck/scripts/render.mjs
 release/
 *.streamDeckPlugin
 
-# third-party binary, downloaded and checked by scripts/fetch-pawnio.mjs
-src-tauri/pawnio/PawnIO_setup.exe
-
 # local files
 .env
 .env.*

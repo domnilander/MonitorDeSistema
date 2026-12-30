@@ -109,7 +109,7 @@ fn tray_menu(app: &AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
     let open = MenuItemBuilder::with_id("open", open).build(app)?;
     let mini = MenuItemBuilder::with_id("mini", mini).build(app)?;
     let sep = PredefinedMenuItem::separator(app)?;
-    let on = if crate::elevate::task_exists() { crate::elevate::task_enabled() } else { app.autolaunch().is_enabled().unwrap_or(false) };
+    let on = app.autolaunch().is_enabled().unwrap_or(false);
     let auto = CheckMenuItemBuilder::with_id("autostart", auto).checked(on).build(app)?;
     let sep2 = PredefinedMenuItem::separator(app)?;
     let quit = MenuItemBuilder::with_id("quit", quit).build(app)?;
@@ -133,15 +133,9 @@ pub fn build_tray(app: &AppHandle) -> tauri::Result<()> {
             "open" => show_main(app),
             "mini" => toggle_mini(app),
             "autostart" => {
-                // In admin mode the logon task starts kMonitor; otherwise the Run entry does.
-                if crate::elevate::task_exists() {
-                    let on = crate::elevate::task_enabled();
-                    crate::elevate::set_task_enabled(!on);
-                } else {
-                    let a = app.autolaunch();
-                    let on = a.is_enabled().unwrap_or(false);
-                    let _ = if on { a.disable() } else { a.enable() };
-                }
+                let a = app.autolaunch();
+                let on = a.is_enabled().unwrap_or(false);
+                let _ = if on { a.disable() } else { a.enable() };
                 refresh_tray_menu(app);
             }
             "quit" => {

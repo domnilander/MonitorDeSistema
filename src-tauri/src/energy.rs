@@ -1,8 +1,8 @@
 //! Energy log: integrates the PC's power draw over time into per-hour and per-day buckets,
 //! and splits it between process categories.
 //!
-//! What is measured: GPU board power (NVML) and CPU package power (RAPL via PawnIO).
-//! What is estimated: the CPU when PawnIO is unavailable, and the rest of the PC
+//! What is measured: GPU board power when the vendor driver exposes it.
+//! What is estimated: CPU power from load, and the rest of the PC
 //! (board, RAM, disks, fans) as a fixed wattage. Everything is converted to wall power
 //! with the PSU efficiency, plus the monitor if configured.
 //!
@@ -66,16 +66,38 @@ pub struct Energy {
     saved: Instant,
 }
 
+fn safe_csv_text(value: &str) -> String {
+    let normalized = if matches!(
+        value.trim_start().chars().next(),
+        Some('=' | '+' | '-' | '@' | '\t' | '\r')
+    ) {
+        format!("'{value}")
+    } else {
+        value.to_string()
+    };
+    format!("\"{}\"", normalized.replace('\"', "\"\""))
+}
+
 impl Energy {
     pub fn load(path: PathBuf) -> Self {
-        let store = std::fs::read_to_string(&path).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default();
-        Self { path, store, last: None, saved: Instant::now() }
+        let store = std::fs::read_to_string(&path)
+            .ok()
+            .and_then(|s| serde_json::from_str(&s).ok())
+            .unwrap_or_default();
+        Self {
+            path,
+            store,
+            last: None,
+            saved: Instant::now(),
+        }
     }
 
     /// Adds the energy used since the previous call at the current power draw.
     pub fn add(&mut self, p: &Power, eff: f64, shares: &[Share]) {
         let now = Instant::now();
-        let Some(prev) = self.last.replace(now) else { return };
+        let Some(prev) = self.last.replace(now) else {
+            return;
+        };
         // A long gap means the PC slept or the app was suspended: don't count it.
         let secs = now.duration_since(prev).as_secs_f64();
         if secs > 15.0 {
@@ -93,7 +115,11 @@ impl Energy {
         let t = Local::now();
         let day = t.format("%Y-%m-%d").to_string();
         add(self.store.days.entry(day.clone()).or_default());
-        add(self.store.hours.entry(format!("{day} {:02}", t.hour())).or_default());
+        add(self
+            .store
+            .hours
+            .entry(format!("{day} {:02}", t.hour()))
+            .or_default());
 
         // CPU energy goes to categories by their share of CPU load, GPU energy by GPU load.
         // Whatever no app claims (idle, the rest of the PC, the monitor) is the base.
@@ -133,17 +159,34 @@ impl Energy {
     }
 
     pub fn days(&self) -> Vec<(String, Bucket)> {
-        self.store.days.iter().rev().take(400).map(|(k, v)| (k.clone(), *v)).collect()
+        self.store
+            .days
+            .iter()
+            .rev()
+            .take(400)
+            .map(|(k, v)| (k.clone(), *v))
+            .collect()
     }
 
     pub fn hours(&self) -> Vec<(String, Bucket)> {
-        self.store.hours.iter().rev().take(48).map(|(k, v)| (k.clone(), *v)).collect()
+        self.store
+            .hours
+            .iter()
+            .rev()
+            .take(48)
+            .map(|(k, v)| (k.clone(), *v))
+            .collect()
     }
 
     /// Category totals (Wh) for days starting with `prefix` ("2026-11" for a month, "2026-11-10" for a day).
     pub fn categories(&self, prefix: &str) -> BTreeMap<String, f64> {
         let mut out = BTreeMap::new();
-        for (_, cats) in self.store.categories.iter().filter(|(d, _)| d.starts_with(prefix)) {
+        for (_, cats) in self
+            .store
+            .categories
+            .iter()
+            .filter(|(d, _)| d.starts_with(prefix))
+        {
             for (id, wh) in cats {
                 *out.entry(id.clone()).or_insert(0.0) += wh;
             }
@@ -153,24 +196,55 @@ impl Energy {
 
     /// Writes three CSVs (per day, per hour, per category and day) and returns their folder.
     /// `price` is R$/kWh; `names` maps category ids to display names.
-    pub fn export_csv(&self, dir: &Path, price: f64, names: &BTreeMap<String, String>) -> std::io::Result<PathBuf> {
+    pub fn export_csv(
+        &self,
+        dir: &Path,
+        price: f64,
+        names: &BTreeMap<String, String>,
+    ) -> std::io::Result<PathBuf> {
         std::fs::create_dir_all(dir)?;
         let n = |v: f64, d: usize| format!("{v:.d$}").replace('.', ",");
         // Semicolons and decimal commas: what Excel expects in pt-BR.
-        let mut days = String::from("\u{feff}data;kwh;reais;cpu_kwh;gpu_kwh;resto_kwh;horas_medidas\n");
+        let mut days =
+            String::from("\u{feff}data;kwh;reais;cpu_kwh;gpu_kwh;resto_kwh;horas_medidas\n");
         for (d, b) in &self.store.days {
-            let _ = writeln!(days, "{d};{};{};{};{};{};{}", n(b.wh / 1000.0, 4), n(b.wh / 1000.0 * price, 2), n(b.cpu / 1000.0, 4), n(b.gpu / 1000.0, 4), n(b.rest / 1000.0, 4), n(b.secs / 3600.0, 2));
+            let _ = writeln!(
+                days,
+                "{d};{};{};{};{};{};{}",
+                n(b.wh / 1000.0, 4),
+                n(b.wh / 1000.0 * price, 2),
+                n(b.cpu / 1000.0, 4),
+                n(b.gpu / 1000.0, 4),
+                n(b.rest / 1000.0, 4),
+                n(b.secs / 3600.0, 2)
+            );
         }
-        let mut hours = String::from("\u{feff}data;hora;wh;reais;cpu_wh;gpu_wh;resto_wh;minutos_medidos\n");
+        let mut hours =
+            String::from("\u{feff}data;hora;wh;reais;cpu_wh;gpu_wh;resto_wh;minutos_medidos\n");
         for (k, b) in &self.store.hours {
             let (d, h) = k.split_once(' ').unwrap_or((k, ""));
-            let _ = writeln!(hours, "{d};{h};{};{};{};{};{};{}", n(b.wh, 1), n(b.wh / 1000.0 * price, 3), n(b.cpu, 1), n(b.gpu, 1), n(b.rest, 1), n(b.secs / 60.0, 1));
+            let _ = writeln!(
+                hours,
+                "{d};{h};{};{};{};{};{};{}",
+                n(b.wh, 1),
+                n(b.wh / 1000.0 * price, 3),
+                n(b.cpu, 1),
+                n(b.gpu, 1),
+                n(b.rest, 1),
+                n(b.secs / 60.0, 1)
+            );
         }
         let mut cats = String::from("\u{feff}data;categoria;kwh;reais\n");
         for (d, m) in &self.store.categories {
             for (id, wh) in m {
                 let name = names.get(id).cloned().unwrap_or_else(|| id.clone());
-                let _ = writeln!(cats, "{d};{name};{};{}", n(wh / 1000.0, 4), n(wh / 1000.0 * price, 2));
+                let name = safe_csv_text(&name);
+                let _ = writeln!(
+                    cats,
+                    "{d};{name};{};{}",
+                    n(wh / 1000.0, 4),
+                    n(wh / 1000.0 * price, 2)
+                );
             }
         }
         std::fs::write(dir.join("consumo-por-dia.csv"), days)?;
@@ -185,15 +259,48 @@ mod tests {
     use super::*;
 
     #[test]
+    fn csv_text_is_quoted_and_formula_safe() {
+        assert_eq!(safe_csv_text("=1+1"), "\"'=1+1\"");
+        assert_eq!(safe_csv_text("Games;\"Work\""), "\"Games;\"\"Work\"\"\"");
+    }
+
+    #[test]
+    fn csv_text_escapes_embedded_quotes_and_newlines() {
+        assert_eq!(
+            safe_csv_text(r#"=HYPERLINK("https://example.invalid")"#),
+            r#""'=HYPERLINK(""https://example.invalid"")"#
+        );
+        assert_eq!(
+            safe_csv_text("Games;\"Work\napps\""),
+            "\"Games;\"\"Work\napps\"\"\""
+        );
+    }
+
+    #[test]
     fn splits_energy_between_categories_and_base() {
         let dir = std::env::temp_dir().join(format!("kmon-energy-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let mut e = Energy::load(dir.join("energy.json"));
         // 100 W CPU split 3:1, 50 W GPU all to "unreal", 50 W rest, 100% PSU efficiency.
-        let p = Power { cpu: 100.0, cpu_measured: true, gpu: 50.0, rest: 50.0, monitor: 0.0, wall: 200.0 };
+        let p = Power {
+            cpu: 100.0,
+            cpu_measured: true,
+            gpu: 50.0,
+            rest: 50.0,
+            monitor: 0.0,
+            wall: 200.0,
+        };
         let shares = [
-            Share { id: "unreal".into(), cpu: 30.0, gpu: 80.0 },
-            Share { id: "browsers".into(), cpu: 10.0, gpu: 0.0 },
+            Share {
+                id: "unreal".into(),
+                cpu: 30.0,
+                gpu: 80.0,
+            },
+            Share {
+                id: "browsers".into(),
+                cpu: 10.0,
+                gpu: 0.0,
+            },
         ];
         e.add(&p, 1.0, &shares); // first call only starts the clock
         e.last = Some(Instant::now() - std::time::Duration::from_secs(10));
@@ -209,7 +316,7 @@ mod tests {
         assert!(close(total, 200.0 * h));
         let out = e.export_csv(&dir, 1.0, &BTreeMap::new()).unwrap();
         let csv = std::fs::read_to_string(out.join("consumo-por-categoria.csv")).unwrap();
-        assert!(csv.contains(";unreal;"));
+        assert!(csv.contains(";\"unreal\";"));
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

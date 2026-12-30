@@ -72,10 +72,8 @@ export const EN: Dict = {
   "Preço final": "Final price",
   "(tarifa + bandeira) ÷ (1 − impostos)": "(tariff + flag) ÷ (1 − taxes)",
   "Estimativa": "Estimate",
-  "A GPU é medida pelo driver da NVIDIA.": "The GPU is measured by the NVIDIA driver.",
-  "A CPU é medida pelo próprio processador (RAPL).": "The CPU is measured by the processor itself (RAPL).",
-  "A CPU está estimada pelo uso (*). Ative os sensores da CPU em Ajustes para medir de verdade.":
-    "The CPU is estimated from load (*). Turn on the CPU sensors in Settings to measure it for real.",
+  "A GPU é medida pelo driver da NVIDIA.": "GPU readings come from the NVIDIA driver.",
+  "A CPU é estimada pelo uso; não é uma medição do sensor.": "CPU power is estimated from load; it is not a sensor measurement.",
   "O registro começou quando o kMonitor foi aberto pela primeira vez e só conta o tempo com ele rodando.":
     "Logging started the first time kMonitor opened and only counts time while it runs.",
   "Para um valor exato da tomada, use um medidor de energia.": "For an exact wall reading, use a power meter.",
@@ -154,28 +152,14 @@ export const EN: Dict = {
   "Idioma": "Language",
   "Automático segue o idioma do Windows.": "Automatic follows the Windows language.",
   "Iniciar com o Windows": "Start with Windows",
-  "Pela tarefa agendada \"kMonitor\", já como administrador.": "Through the \"kMonitor\" scheduled task, already as administrator.",
   "Abre direto na bandeja, sem mostrar a janela.": "Opens straight to the tray, without showing the window.",
   "Frequência de atualização": "Update rate",
   "Com todas as janelas fechadas o kMonitor lê só o essencial, a cada 2 s.": "With every window closed kMonitor reads only the essentials, every 2 s.",
   "0,5 s": "0.5 s",
-  "Sensores da CPU": "CPU sensors",
-  "Temperatura e consumo do processador": "Processor temperature and power",
-  "Ativo. O kMonitor está rodando como administrador e lendo os sensores pelo driver PawnIO.":
-    "On. kMonitor is running as administrator and reading the sensors through the PawnIO driver.",
-  "Disponível só para processadores AMD Ryzen (Zen 1 a Zen 5).": "Only available for AMD Ryzen processors (Zen 1 to Zen 5).",
-  "O Windows não entrega esses dados a programas comuns. É preciso instalar o PawnIO, um driver gratuito e assinado (o mesmo que o LibreHardwareMonitor usa).":
-    "Windows doesn't give this data to regular programs. You need PawnIO, a free, signed driver (the same one LibreHardwareMonitor uses).",
-  "O PawnIO está instalado. Falta o kMonitor rodar como administrador: o Windows pede permissão uma vez e depois ele inicia sozinho com o sistema.":
-    "PawnIO is installed. kMonitor still needs to run as administrator: Windows asks once, then it starts with the system on its own.",
-  "Baixar PawnIO": "Download PawnIO",
-  "Confirme a janela do Windows; o kMonitor vai reabrir como administrador.": "Confirm the Windows prompt; kMonitor will reopen as administrator.",
-  "Instale o PawnIO primeiro e depois clique em Ativar.": "Install PawnIO first, then click Turn on.",
-  "Modo administrador desligado. Vale a partir da próxima vez que o kMonitor abrir.": "Administrator mode is off. It takes effect the next time kMonitor opens.",
-  "Não consegui remover a tarefa agendada.": "Couldn't remove the scheduled task.",
-  "Por segurança, o modo administrador só funciona com o kMonitor instalado pelo instalador (em Arquivos de Programas).":
-    "For safety, administrator mode only works with kMonitor installed by its installer (in Program Files).",
-  "Desativar": "Turn off",
+  "Widget do desktop": "Desktop widget",
+  "Mini monitor flutuante": "Floating mini monitor",
+  "Abra o widget agora; use o pino para mantê-lo visível e arraste-o pela tela.": "Open the widget now; pin it to keep it visible and drag it around the screen.",
+  "Abrir widget": "Open widget",
   "Bandeja e mini monitor": "Tray and mini monitor",
   "Ícone da bandeja": "Tray icon",
   "Clique no ícone para abrir o mini monitor; clique duplo abre o app inteiro.": "Click the icon for the mini monitor; double-click opens the full app.",
@@ -185,8 +169,8 @@ export const EN: Dict = {
     "Turns into a floating widget you can drag anywhere, and it stays when you click elsewhere.",
   "Registro e integrações": "Logging and integrations",
   "Gravar CSV": "Record CSV",
-  "Um arquivo por sessão em Documentos\\kMonitor com CPU, GPU, RAM, clocks e temperaturas.":
-    "One file per session in Documents\\kMonitor with CPU, GPU, RAM, clocks and temperatures.",
+  "Um arquivo por sessão em Documentos\\kMonitor com CPU, GPU, RAM, clocks e sensores disponíveis.":
+    "One file per session in Documents\\kMonitor with CPU, GPU, RAM, clocks and available sensors.",
   "Abrir pasta": "Open folder",
   "Libera os dados para o plugin kMonitor do Stream Deck em http://127.0.0.1:{port}/v1/stats. Só este PC acessa.":
     "Shares data with the kMonitor Stream Deck plugin at http://127.0.0.1:{port}/v1/stats. Only this PC can reach it.",
@@ -328,9 +312,7 @@ export const ES: Dict = {
   "(tarifa + bandeira) ÷ (1 − impostos)": "(tarifa + bandera) ÷ (1 − impuestos)",
   "Estimativa": "Estimación",
   "A GPU é medida pelo driver da NVIDIA.": "La GPU se mide con el driver de NVIDIA.",
-  "A CPU é medida pelo próprio processador (RAPL).": "La CPU la mide el propio procesador (RAPL).",
-  "A CPU está estimada pelo uso (*). Ative os sensores da CPU em Ajustes para medir de verdade.":
-    "La CPU se estima por el uso (*). Activa los sensores de la CPU en Ajustes para medirla de verdad.",
+  "A CPU é estimada pelo uso; não é uma medição do sensor.": "La potencia de la CPU se estima según el uso; no es una medición del sensor.",
   "O registro começou quando o kMonitor foi aberto pela primeira vez e só conta o tempo com ele rodando.":
     "El registro empezó la primera vez que se abrió kMonitor y solo cuenta el tiempo mientras está en ejecución.",
   "Para um valor exato da tomada, use um medidor de energia.": "Para un valor exacto del enchufe, usa un medidor de energía.",
@@ -409,28 +391,14 @@ export const ES: Dict = {
   "Idioma": "Idioma",
   "Automático segue o idioma do Windows.": "Automático sigue el idioma de Windows.",
   "Iniciar com o Windows": "Iniciar con Windows",
-  "Pela tarefa agendada \"kMonitor\", já como administrador.": "Mediante la tarea programada \"kMonitor\", ya como administrador.",
   "Abre direto na bandeja, sem mostrar a janela.": "Abre directamente en la bandeja, sin mostrar la ventana.",
   "Frequência de atualização": "Frecuencia de actualización",
   "Com todas as janelas fechadas o kMonitor lê só o essencial, a cada 2 s.": "Con todas las ventanas cerradas, kMonitor lee solo lo esencial cada 2 s.",
   "0,5 s": "0,5 s",
-  "Sensores da CPU": "Sensores de la CPU",
-  "Temperatura e consumo do processador": "Temperatura y consumo del procesador",
-  "Ativo. O kMonitor está rodando como administrador e lendo os sensores pelo driver PawnIO.":
-    "Activo. kMonitor se ejecuta como administrador y lee los sensores con el driver PawnIO.",
-  "Disponível só para processadores AMD Ryzen (Zen 1 a Zen 5).": "Solo disponible para procesadores AMD Ryzen (Zen 1 a Zen 5).",
-  "O Windows não entrega esses dados a programas comuns. É preciso instalar o PawnIO, um driver gratuito e assinado (o mesmo que o LibreHardwareMonitor usa).":
-    "Windows no entrega estos datos a programas comunes. Hay que instalar PawnIO, un driver gratuito y firmado (el mismo que usa LibreHardwareMonitor).",
-  "O PawnIO está instalado. Falta o kMonitor rodar como administrador: o Windows pede permissão uma vez e depois ele inicia sozinho com o sistema.":
-    "PawnIO está instalado. Falta que kMonitor se ejecute como administrador: Windows pide permiso una vez y luego arranca solo con el sistema.",
-  "Baixar PawnIO": "Descargar PawnIO",
-  "Confirme a janela do Windows; o kMonitor vai reabrir como administrador.": "Confirma la ventana de Windows; kMonitor se volverá a abrir como administrador.",
-  "Instale o PawnIO primeiro e depois clique em Ativar.": "Instala PawnIO primero y luego haz clic en Activar.",
-  "Modo administrador desligado. Vale a partir da próxima vez que o kMonitor abrir.": "Modo administrador desactivado. Vale a partir de la próxima vez que se abra kMonitor.",
-  "Não consegui remover a tarefa agendada.": "No se pudo eliminar la tarea programada.",
-  "Por segurança, o modo administrador só funciona com o kMonitor instalado pelo instalador (em Arquivos de Programas).":
-    "Por seguridad, el modo administrador solo funciona con kMonitor instalado por su instalador (en Archivos de programa).",
-  "Desativar": "Desactivar",
+  "Widget do desktop": "Widget de escritorio",
+  "Mini monitor flutuante": "Mini monitor flotante",
+  "Abra o widget agora; use o pino para mantê-lo visível e arraste-o pela tela.": "Abre el widget; fíjalo para mantenerlo visible y arrástralo por la pantalla.",
+  "Abrir widget": "Abrir widget",
   "Bandeja e mini monitor": "Bandeja y mini monitor",
   "Ícone da bandeja": "Ícono de la bandeja",
   "Clique no ícone para abrir o mini monitor; clique duplo abre o app inteiro.": "Haz clic en el ícono para el mini monitor; doble clic abre la app completa.",
@@ -440,8 +408,8 @@ export const ES: Dict = {
     "Se convierte en un widget flotante que puedes arrastrar adonde quieras y no desaparece al hacer clic fuera.",
   "Registro e integrações": "Registro e integraciones",
   "Gravar CSV": "Grabar CSV",
-  "Um arquivo por sessão em Documentos\\kMonitor com CPU, GPU, RAM, clocks e temperaturas.":
-    "Un archivo por sesión en Documentos\\kMonitor con CPU, GPU, RAM, frecuencias y temperaturas.",
+  "Um arquivo por sessão em Documentos\\kMonitor com CPU, GPU, RAM, clocks e sensores disponíveis.":
+    "Un archivo por sesión en Documentos\\kMonitor con CPU, GPU, RAM, frecuencias y sensores disponibles.",
   "Abrir pasta": "Abrir carpeta",
   "Libera os dados para o plugin kMonitor do Stream Deck em http://127.0.0.1:{port}/v1/stats. Só este PC acessa.":
     "Comparte los datos con el plugin kMonitor de Stream Deck en http://127.0.0.1:{port}/v1/stats. Solo este PC tiene acceso.",

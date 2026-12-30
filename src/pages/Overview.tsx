@@ -35,10 +35,8 @@ export default function Overview({ m, go }: { m: Monitor; go: (p: "processes" | 
               <div className="kv num">
                 <span>{t("Núcleos")}</span><b>{s.cpu.physical} / {s.cpu.threads} threads</b>
                 <span>{t("Temperatura")}</span>
-                {s.cpu.temp != null || s.cpu.tempStatus === "unsupported"
-                  ? <b style={{ color: tempColor(s.cpu.temp, "inherit") }} title={s.cpu.ccdTemps.length ? s.cpu.ccdTemps.map((v, i) => `CCD${i}: ${Math.round(v)}°C`).join(" · ") : undefined}>{fmt.temp(s.cpu.temp)}</b>
-                  : <b><button className="inline-link" onClick={() => go("settings")}>{t("Ativar")}</button></b>}
-                <span>{t("Energia")}</span><b>{s.cpu.power != null ? fmt.watts(s.cpu.power) : "—"}</b>
+                <b style={{ color: tempColor(s.cpu.temp, "inherit") }}>{fmt.temp(s.cpu.temp)}</b>
+                <span>{t("Energia")}*</span><b title={t("Estimativa")}>{fmt.watts(s.power.cpu)}</b>
                 <span>{t("Pico")}</span><b>{fmt.pct(s.peak.cpu)}</b>
               </div>
             </div>
