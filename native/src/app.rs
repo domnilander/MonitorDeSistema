@@ -18,6 +18,7 @@ use eframe::{CreationContext, Frame};
 use crate::collector::{HistPoint, Snapshot};
 use crate::energy::BASE;
 use crate::settings::Shared;
+use crate::thermal::ThermalSensor;
 
 const BG: Color32 = Color32::from_rgb(12, 17, 27);
 const PANEL: Color32 = Color32::from_rgb(20, 27, 40);
@@ -242,7 +243,7 @@ impl NativeApp {
         });
         ui.add_space(20.0);
         match self.page {
-            Page::Overview => dashboard(ui, snapshot, history),
+            Page::Overview => dashboard(ui, snapshot, history, &self.shared),
             Page::Processes => processes_page(ui, snapshot, &self.shared),
             Page::Energy => energy_page(ui, snapshot, &self.shared, &mut self.status_message),
             Page::Hardware => hardware_page(ui, snapshot, &self.shared),
@@ -272,6 +273,7 @@ impl NativeApp {
             }
             ui.ctx().set_visuals(egui::Visuals::dark());
             let snapshot = shared.snapshot.read().clone();
+            let thermal_sensors = shared.thermal_sensors.read().clone();
             egui::Frame::new()
                 .fill(BG)
                 .inner_margin(16.0)
@@ -317,6 +319,11 @@ impl NativeApp {
                             .size(20.0)
                             .strong()
                             .color(TEXT),
+                    );
+                    ui.label(
+                        RichText::new(temperature_summary(&thermal_sensors, &snapshot))
+                            .size(10.0)
+                            .color(MUTED),
                     );
                 });
         });
@@ -447,7 +454,7 @@ fn create_tray(ctx: &Context, sender: Sender<TrayAction>) -> (Option<tray_icon::
     (Some(tray), true)
 }
 
-fn dashboard(ui: &mut Ui, snapshot: &Snapshot, history: &[HistPoint]) {
+fn dashboard(ui: &mut Ui, snapshot: &Snapshot, history: &[HistPoint], shared: &Arc<Shared>) {
     ui.columns(3, |columns| {
         metric_card(
             &mut columns[0],
@@ -494,6 +501,8 @@ fn dashboard(ui: &mut Ui, snapshot: &Snapshot, history: &[HistPoint]) {
             PURPLE,
         );
     });
+    let thermal_sensors = shared.thermal_sensors.read().clone();
+    temperature_panel(ui, snapshot, &thermal_sensors);
     ui.add_space(16.0);
     ui.horizontal(|ui| {
         ui.vertical(|ui| {
@@ -577,6 +586,72 @@ fn dashboard(ui: &mut Ui, snapshot: &Snapshot, history: &[HistPoint]) {
             .size(10.0)
             .color(MUTED),
     );
+}
+
+fn temperature_panel(ui: &mut Ui, snapshot: &Snapshot, sensors: &[ThermalSensor]) {
+    egui::Frame::new()
+        .fill(PANEL)
+        .corner_radius(12.0)
+        .inner_margin(14.0)
+        .show(ui, |ui| {
+            ui.label(
+                RichText::new("Temperaturas disponíveis")
+                    .size(14.0)
+                    .strong()
+                    .color(TEXT),
+            );
+            ui.add_space(6.0);
+            let mut available = false;
+            ui.horizontal_wrapped(|ui| {
+                for sensor in sensors {
+                    available = true;
+                    ui.label(
+                        RichText::new(format!("{}: {:.0} °C", sensor.label, sensor.celsius))
+                            .color(BLUE),
+                    );
+                }
+                for gpu in &snapshot.gpus {
+                    if let Some(temperature) = gpu.temperature {
+                        available = true;
+                        ui.label(
+                            RichText::new(format!("{}: {temperature} °C", gpu.name))
+                                .color(PURPLE),
+                        );
+                    }
+                }
+            });
+            if !available {
+                ui.label(
+                    RichText::new(
+                        "O firmware ou o driver não disponibilizou sensores compatíveis.",
+                    )
+                    .color(MUTED),
+                );
+            }
+            ui.add_space(4.0);
+            ui.label(
+                RichText::new(
+                    "Zonas ACPI podem indicar uma região do sistema, não a temperatura do núcleo da CPU.",
+                )
+                .size(10.0)
+                .color(MUTED),
+            );
+        });
+}
+
+fn temperature_summary(sensors: &[ThermalSensor], snapshot: &Snapshot) -> String {
+    let mut readings = Vec::new();
+    if let Some(sensor) = sensors.first() {
+        readings.push(format!("ACPI {:.0} °C", sensor.celsius));
+    }
+    if let Some(temperature) = snapshot.gpus.iter().filter_map(|gpu| gpu.temperature).max() {
+        readings.push(format!("GPU {temperature} °C"));
+    }
+    if readings.is_empty() {
+        "Temperatura: indisponível neste computador".into()
+    } else {
+        format!("Temperaturas: {}", readings.join(" · "))
+    }
 }
 
 fn processes_page(ui: &mut Ui, snapshot: &Snapshot, shared: &Arc<Shared>) {

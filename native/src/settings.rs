@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 use crate::categories::{self, Category};
 use crate::collector::{HistPoint, Snapshot};
 use crate::energy::Energy;
+use crate::thermal::ThermalSensor;
 
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
@@ -55,6 +56,7 @@ pub struct Shared {
     pub categories: RwLock<Vec<Category>>,
     pub energy: Mutex<Energy>,
     pub detailed: AtomicBool,
+    pub thermal_sensors: RwLock<Vec<ThermalSensor>>,
     #[cfg(windows)]
     pub specs: RwLock<Option<serde_json::Value>>,
     #[cfg(windows)]
@@ -87,6 +89,7 @@ impl Shared {
             categories: RwLock::new(categories),
             energy: Mutex::new(energy),
             detailed: AtomicBool::new(true),
+            thermal_sensors: RwLock::new(Vec::new()),
             #[cfg(windows)]
             specs: RwLock::new(None),
             #[cfg(windows)]

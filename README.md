@@ -9,6 +9,7 @@ Aplicativo nativo de monitoramento para Windows, escrito em Rust. A interface é
 - Visão geral de CPU, memória, GPU e histórico de utilização.
 - Uso por processador lógico, processos ordenados por CPU e classificação em grupos; caminho executável disponível ao passar o ponteiro sobre o nome.
 - Uso de GPU, VRAM por adaptador e processo, temperatura, potência, clocks, ventilador e mecanismos gráficos quando o driver e o hardware disponibilizam essas informações.
+- Temperaturas das zonas ACPI expostas pelo firmware e dos sensores de GPU compatíveis, mostradas no painel principal e no mini monitor.
 - Janela secundária de mini monitor, ícone e menu da bandeja do Windows.
 - Inventário local de hardware e histórico de energia, custo configurável e exportação de CSV em formato compatível com pt-BR.
 - Configuração, categorias e histórico armazenados no próprio computador.
@@ -17,7 +18,7 @@ O monitor não encerra processos. Não instala driver de kernel nem solicita ele
 
 ## Compatibilidade e limitações
 
-O alvo do instalador é Windows 11 x64 em processadores Intel ou AMD. As APIs padrão do Windows fornecem CPU, memória e processos. Temperatura e potência medidas da CPU não são consultadas; a potência da CPU e dos demais componentes é estimada. A potência, temperatura, clock e ventilador da GPU dependem dos sensores e do driver instalado. As estimativas de energia não substituem um medidor de tomada.
+O alvo do instalador é Windows 11 x64 em processadores Intel ou AMD. As APIs padrão do Windows fornecem CPU, memória e processos. A temperatura é consultada localmente via WMI/ACPI e pelos sensores NVIDIA compatíveis; a disponibilidade e a interpretação das zonas ACPI dependem do firmware e podem não representar a temperatura do núcleo da CPU. A potência da CPU e de outros componentes é estimada; a potência, temperatura, clock e ventilador da GPU dependem dos sensores e do driver instalado. As estimativas de energia não substituem um medidor de tomada.
 
 Os arquivos da interface React/Tauri antiga permanecem no repositório como referência de investigação. Eles não são usados para compilar a versão nativa. O workflow do Windows constrói exclusivamente `native/`.
 

@@ -86,6 +86,9 @@ pub struct HistPoint {
 }
 
 pub fn spawn(shared: Arc<Shared>) {
+    #[cfg(windows)]
+    crate::thermal::spawn(Arc::clone(&shared));
+
     let _ = thread::Builder::new()
         .name("monitor-coleta-local".into())
         .spawn(move || run(shared));

@@ -3,6 +3,7 @@
 mod app;
 mod collector;
 mod settings;
+mod thermal;
 
 #[path = "../../src-tauri/src/categories.rs"]
 mod categories;
