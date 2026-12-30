@@ -167,13 +167,11 @@ export const EN: Dict = {
   "Fixar mini monitor na tela": "Pin mini monitor to the screen",
   "Vira um widget flutuante que você arrasta para onde quiser e não some ao clicar fora.":
     "Turns into a floating widget you can drag anywhere, and it stays when you click elsewhere.",
-  "Registro e integrações": "Logging and integrations",
+  "Registro": "Logging",
   "Gravar CSV": "Record CSV",
   "Um arquivo por sessão em Documentos\\kMonitor com CPU, GPU, RAM, clocks e sensores disponíveis.":
     "One file per session in Documents\\kMonitor with CPU, GPU, RAM, clocks and available sensors.",
   "Abrir pasta": "Open folder",
-  "Libera os dados para o plugin kMonitor do Stream Deck em http://127.0.0.1:{port}/v1/stats. Só este PC acessa.":
-    "Shares data with the kMonitor Stream Deck plugin at http://127.0.0.1:{port}/v1/stats. Only this PC can reach it.",
   "Sair do kMonitor": "Quit kMonitor",
   "Fechar a janela só esconde o app na bandeja. Isto encerra de vez.": "Closing the window only hides the app in the tray. This quits for good.",
   "Sair": "Quit",
@@ -406,13 +404,11 @@ export const ES: Dict = {
   "Fixar mini monitor na tela": "Anclar el mini monitor a la pantalla",
   "Vira um widget flutuante que você arrasta para onde quiser e não some ao clicar fora.":
     "Se convierte en un widget flotante que puedes arrastrar adonde quieras y no desaparece al hacer clic fuera.",
-  "Registro e integrações": "Registro e integraciones",
+  "Registro": "Registro",
   "Gravar CSV": "Grabar CSV",
   "Um arquivo por sessão em Documentos\\kMonitor com CPU, GPU, RAM, clocks e sensores disponíveis.":
     "Un archivo por sesión en Documentos\\kMonitor con CPU, GPU, RAM, frecuencias y sensores disponibles.",
   "Abrir pasta": "Abrir carpeta",
-  "Libera os dados para o plugin kMonitor do Stream Deck em http://127.0.0.1:{port}/v1/stats. Só este PC acessa.":
-    "Comparte los datos con el plugin kMonitor de Stream Deck en http://127.0.0.1:{port}/v1/stats. Solo este PC tiene acceso.",
   "Sair do kMonitor": "Salir de kMonitor",
   "Fechar a janela só esconde o app na bandeja. Isto encerra de vez.": "Cerrar la ventana solo oculta la app en la bandeja. Esto la cierra del todo.",
   "Sair": "Salir",

@@ -5,7 +5,6 @@ mod commands;
 mod energy;
 mod gpu;
 mod monitor;
-mod server;
 mod specs;
 mod state;
 mod tray;
@@ -31,7 +30,6 @@ fn main() {
             let handle = app.handle().clone();
             shell::build_tray(&handle)?;
             monitor::spawn(handle.clone(), shared.clone());
-            server::spawn(shared, handle.clone());
 
             // Started with Windows: stay in the tray.
             if !std::env::args().any(|a| a == "--tray") {

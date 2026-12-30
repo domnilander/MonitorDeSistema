@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const lang = process.argv[2] ?? "en";
-const require = createRequire(new URL("../streamdeck/package.json", import.meta.url));
+const require = createRequire(new URL("../package.json", import.meta.url));
 const { Resvg } = require("@resvg/resvg-js");
 
 // Bundle the card code for Node; the sample data and the card come from the app's own sources.

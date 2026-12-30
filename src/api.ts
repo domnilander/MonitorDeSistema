@@ -17,7 +17,7 @@ export type Snapshot = { t: number; cpu: Cpu; mem: Mem; gpus: Gpu[]; groups: Gro
 export type HistPoint = { t: number; cpu: number; gpu: number; mem: number; cpuTemp: number | null; gpuTemp: number | null };
 export type Category = { id: string; name: string; color: string; icon: string; patterns: string[] };
 export type Settings = {
-  intervalMs: number; trayStyle: string; logCsv: boolean; miniPinned: boolean; miniPos: [number, number] | null; apiEnabled: boolean;
+  intervalMs: number; trayStyle: string; logCsv: boolean; miniPinned: boolean; miniPos: [number, number] | null;
   tariff: number; taxPct: number; flag: string; baseWatts: number; psuEff: number; monitorWatts: number; location: string;
   /** "auto", "pt", "en" or "es". */
   language: string;
@@ -28,7 +28,7 @@ export type EnergyReport = {
   monthCategories: Record<string, number>; todayCategories: Record<string, number>;
 };
 type Initial = {
-  snapshot: Snapshot | null; history: HistPoint[]; settings: Settings; categories: Category[]; autostart: boolean; apiPort: number;
+  snapshot: Snapshot | null; history: HistPoint[]; settings: Settings; categories: Category[]; autostart: boolean;
 };
 
 export const OTHER: Category = { id: "other", name: "Outros apps", color: "#8e8e93", icon: "app", patterns: [] };
@@ -62,7 +62,6 @@ export function useMonitor() {
   const [settings, setSettingsState] = useState<Settings | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [autostart, setAutostartState] = useState(false);
-  const [apiPort, setApiPort] = useState(0);
 
   useEffect(() => {
     let alive = true;
@@ -73,7 +72,6 @@ export function useMonitor() {
       setSettingsState(i.settings);
       setCategories(i.categories);
       setAutostartState(i.autostart);
-      setApiPort(i.apiPort);
     });
     // The other window (main or mini) changed a setting, such as the language.
     const unSettings = listen<Settings>("settings", (e) => setSettingsState(e.payload));
@@ -95,7 +93,7 @@ export function useMonitor() {
 
   const setSettings = (s: Settings) => { setSettingsState(s); api.setSettings(s); };
   const setAutostart = (on: boolean) => { setAutostartState(on); api.setAutostart(on).catch(() => setAutostartState(!on)); };
-  return { snap, hist, settings, setSettings, categories, setCategories, autostart, setAutostart, apiPort };
+  return { snap, hist, settings, setSettings, categories, setCategories, autostart, setAutostart };
 }
 
 export function mainGpu(s: Snapshot | null): Gpu | undefined {

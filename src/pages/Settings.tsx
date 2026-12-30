@@ -48,19 +48,12 @@ export default function Settings({ m }: { m: Monitor }) {
         </div>
       </div>
 
-      <div className="section-title">{t("Registro e integrações")}</div>
+      <div className="section-title">{t("Registro")}</div>
       <div className="list">
         <div className="list-row">
           <div className="t"><b>{t("Gravar CSV")}</b><small>{t("Um arquivo por sessão em Documentos\\kMonitor com CPU, GPU, RAM, clocks e sensores disponíveis.")}</small></div>
           <button className="btn ghost" onClick={() => api.openLogs()}><LuFolderOpen size={14} /> {t("Abrir pasta")}</button>
           <Toggle on={s.logCsv} onChange={(v) => set({ logCsv: v })} label={t("Gravar CSV")} />
-        </div>
-        <div className="list-row">
-          <div className="t">
-            <b>Stream Deck</b>
-            <small>{t("Libera os dados para o plugin kMonitor do Stream Deck em http://127.0.0.1:{port}/v1/stats. Só este PC acessa.", { port: m.apiPort })}</small>
-          </div>
-          <Toggle on={s.apiEnabled} onChange={(v) => set({ apiEnabled: v })} label="Stream Deck" />
         </div>
       </div>
 

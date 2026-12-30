@@ -105,11 +105,11 @@ export const specs = {
 
 export function installCaptureMocks(lang: string) {
   const settings = {
-    intervalMs: 1000, trayStyle: "bars", logCsv: false, miniPinned: true, miniPos: null, apiEnabled: true,
+    intervalMs: 1000, trayStyle: "bars", logCsv: false, miniPinned: true, miniPos: null,
     tariff: 0.78938, taxPct: 23, flag: "verde", baseWatts: 55, psuEff: 0.9, monitorWatts: 0, location: "São Paulo, SP · Enel SP", language: lang,
   };
   const reply: Record<string, () => unknown> = {
-    initial: () => ({ snapshot: snapshot(), history, settings, categories, autostart: true, apiPort: 47615 }),
+    initial: () => ({ snapshot: snapshot(), history, settings, categories, autostart: true }),
     energy_report: energy,
     hardware_specs: () => specs,
   };

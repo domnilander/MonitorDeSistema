@@ -25,7 +25,6 @@
 - **Windows 11 x64 Intel e AMD:** uso da CPU, memória, processos e frequências por APIs padrão do Windows; métricas da GPU incluem uso e, quando disponíveis no driver, sensores NVIDIA.
 - **Consumo e custo:** registra a energia do PC hora a hora e calcula o custo com a tarifa da sua distribuidora (vem com a da Enel SP), dividido por categoria. Exporta para planilha.
 - **Meu PC:** todo o hardware, com um botão para compartilhar as specs como texto ou imagem, sem nome do PC, rede ou números de série.
-- **Stream Deck:** plugin com gauges de uso, temperatura e consumo nas teclas.
 - **3 idiomas:** português, inglês e espanhol, seguindo o idioma do Windows ou o escolhido em Ajustes.
 
 ## Instalar
@@ -52,9 +51,9 @@ Por segurança, esta versão não instala drivers de kernel nem executa o aplica
 
 ## Onde ficam os dados
 
-Tudo fica no seu PC, em `%APPDATA%\com.kromaverso.kmonitor`: configurações, categorias, specs e o histórico de energia (`energy.json`, hora a hora, cerca de 1 MB por ano). Nada é enviado para a internet. A API local do Stream Deck fica desativada por padrão; ao ativá-la, ela escuta apenas em `127.0.0.1`.
+Tudo fica no seu PC, em `%APPDATA%\com.kromaverso.kmonitor`: configurações, categorias, specs e o histórico de energia (`energy.json`, hora a hora, cerca de 1 MB por ano). O aplicativo não envia esses dados para servidores externos.
 
-Os detalhes técnicos (como a energia é dividida, a API local, a estrutura do código) estão no [README em inglês](README.md).
+Os detalhes técnicos (como a energia é dividida e a estrutura do código) estão no [README em inglês](README.md).
 
 ---
 

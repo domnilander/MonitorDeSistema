@@ -22,7 +22,6 @@ pub struct Initial {
     settings: Settings,
     categories: Vec<Category>,
     autostart: bool,
-    api_port: u16,
 }
 
 #[tauri::command]
@@ -34,7 +33,6 @@ pub fn initial(app: AppHandle, s: S) -> Initial {
         settings: s.settings.lock().clone(),
         categories: s.categories.lock().clone(),
         autostart: app.autolaunch().is_enabled().unwrap_or(false),
-        api_port: crate::server::PORT,
     }
 }
 

@@ -20,8 +20,6 @@ pub struct Settings {
     pub log_csv: bool,
     pub mini_pinned: bool,
     pub mini_pos: Option<(i32, i32)>,
-    /// Local endpoint used by the Stream Deck plugin.
-    pub api_enabled: bool,
     /// Energy price in R$/kWh before taxes (Enel SP, B1 residencial, REH ANEEL 3.596/2026).
     pub tariff: f64,
     /// ICMS + PIS/COFINS, charged "por dentro": price = (tariff + flag) / (1 - tax).
@@ -70,7 +68,6 @@ impl Default for Settings {
             log_csv: false,
             mini_pinned: false,
             mini_pos: None,
-            api_enabled: false,
             tariff: 0.78938,
             tax_pct: 23.0,
             flag: "verde".into(),
