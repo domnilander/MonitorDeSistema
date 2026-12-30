@@ -14,7 +14,7 @@ export const EN: Dict = {
   "Fechar": "Close",
   "Soltar da tela": "Unpin from screen",
   "Fixar na tela": "Pin to screen",
-  "Abrir Monitor de Sistema": "Open Monitor de Sistema",
+  "Abrir Monitor de sistema": "Open Monitor de sistema",
   "Tudo tranquilo por aqui.": "All quiet here.",
   "Ventoinha": "Fan",
   "Visão geral": "Overview",
@@ -74,8 +74,8 @@ export const EN: Dict = {
   "Estimativa": "Estimate",
   "A GPU é medida pelo driver da NVIDIA.": "GPU readings come from the NVIDIA driver.",
   "A CPU é estimada pelo uso; não é uma medição do sensor.": "CPU power is estimated from load; it is not a sensor measurement.",
-  "O registro começou quando o Monitor de Sistema foi aberto pela primeira vez e só conta o tempo com ele rodando.":
-    "Logging started the first time Monitor de Sistema opened and only counts time while it runs.",
+  "O registro começou quando o Monitor de sistema foi aberto pela primeira vez e só conta o tempo com ele rodando.":
+    "Logging started the first time Monitor de sistema opened and only counts time while it runs.",
   "Para um valor exato da tomada, use um medidor de energia.": "For an exact wall reading, use a power meter.",
   "Verde": "Green",
   "Amarela": "Yellow",
@@ -97,7 +97,7 @@ export const EN: Dict = {
 
   // overview
   "Coletando dados…": "Collecting data…",
-  "Atualiza a cada {s} s · picos desde que o Monitor de Sistema abriu": "Updates every {s} s · peaks since Monitor de Sistema opened",
+  "Atualiza a cada {s} s · picos desde que o Monitor de sistema abriu": "Updates every {s} s · peaks since Monitor de sistema opened",
   "Processador": "Processor",
   "uso": "load",
   "Núcleos": "Cores",
@@ -154,7 +154,7 @@ export const EN: Dict = {
   "Iniciar com o Windows": "Start with Windows",
   "Abre direto na bandeja, sem mostrar a janela.": "Opens straight to the tray, without showing the window.",
   "Frequência de atualização": "Update rate",
-  "Com todas as janelas fechadas o Monitor de Sistema lê só o essencial, a cada 2 s.": "With every window closed Monitor de Sistema reads only the essentials, every 2 s.",
+  "Com todas as janelas fechadas o Monitor de sistema lê só o essencial, a cada 2 s.": "With every window closed Monitor de sistema reads only the essentials, every 2 s.",
   "0,5 s": "0.5 s",
   "Widget do desktop": "Desktop widget",
   "Mini monitor flutuante": "Floating mini monitor",
@@ -169,10 +169,10 @@ export const EN: Dict = {
     "Turns into a floating widget you can drag anywhere, and it stays when you click elsewhere.",
   "Registro": "Logging",
   "Gravar CSV": "Record CSV",
-  "Um arquivo por sessão em Documentos\\kMonitor com CPU, GPU, RAM, clocks e sensores disponíveis.":
-    "One file per session in Documents\\kMonitor with CPU, GPU, RAM, clocks and available sensors.",
+  "Um arquivo por sessão em Documentos\\Monitor de sistema com CPU, GPU, RAM, clocks e sensores disponíveis.":
+    "One file per session in Documents\\Monitor de sistema with CPU, GPU, RAM, clocks and available sensors.",
   "Abrir pasta": "Open folder",
-  "Sair do Monitor de Sistema": "Quit Monitor de Sistema",
+  "Sair do Monitor de sistema": "Quit Monitor de sistema",
   "Fechar a janela só esconde o app na bandeja. Isto encerra de vez.": "Closing the window only hides the app in the tray. This quits for good.",
   "Sair": "Quit",
 
@@ -208,7 +208,7 @@ export const EN: Dict = {
   "{n} no total": "{n} total",
   "Monitores": "Displays",
   "Sistema": "System",
-  "via Monitor de Sistema": "via Monitor de Sistema",
+  "via Monitor de sistema": "via Monitor de sistema",
   "Especificações": "Specs",
   "Núcleos / threads": "Cores / threads",
   "Clock base": "Base clock",
@@ -251,7 +251,7 @@ export const ES: Dict = {
   "Fechar": "Cerrar",
   "Soltar da tela": "Desanclar de la pantalla",
   "Fixar na tela": "Anclar a la pantalla",
-  "Abrir Monitor de Sistema": "Abrir Monitor de Sistema",
+  "Abrir Monitor de sistema": "Abrir Monitor de sistema",
   "Tudo tranquilo por aqui.": "Todo tranquilo por aquí.",
   "Ventoinha": "Ventilador",
   "Visão geral": "Resumen",
@@ -311,8 +311,8 @@ export const ES: Dict = {
   "Estimativa": "Estimación",
   "A GPU é medida pelo driver da NVIDIA.": "La GPU se mide con el driver de NVIDIA.",
   "A CPU é estimada pelo uso; não é uma medição do sensor.": "La potencia de la CPU se estima según el uso; no es una medición del sensor.",
-  "O registro começou quando o Monitor de Sistema foi aberto pela primeira vez e só conta o tempo com ele rodando.":
-    "El registro empezó la primera vez que se abrió Monitor de Sistema y solo cuenta el tiempo mientras está en ejecución.",
+  "O registro começou quando o Monitor de sistema foi aberto pela primeira vez e só conta o tempo com ele rodando.":
+    "El registro empezó la primera vez que se abrió Monitor de sistema y solo cuenta el tiempo mientras está en ejecución.",
   "Para um valor exato da tomada, use um medidor de energia.": "Para un valor exacto del enchufe, usa un medidor de energía.",
   "Verde": "Verde",
   "Amarela": "Amarilla",
@@ -334,7 +334,7 @@ export const ES: Dict = {
 
   // overview
   "Coletando dados…": "Recopilando datos…",
-  "Atualiza a cada {s} s · picos desde que o Monitor de Sistema abriu": "Se actualiza cada {s} s · picos desde que se abrió Monitor de Sistema",
+  "Atualiza a cada {s} s · picos desde que o Monitor de sistema abriu": "Se actualiza cada {s} s · picos desde que se abrió Monitor de sistema",
   "Processador": "Procesador",
   "uso": "uso",
   "Núcleos": "Núcleos",
@@ -391,7 +391,7 @@ export const ES: Dict = {
   "Iniciar com o Windows": "Iniciar con Windows",
   "Abre direto na bandeja, sem mostrar a janela.": "Abre directamente en la bandeja, sin mostrar la ventana.",
   "Frequência de atualização": "Frecuencia de actualización",
-  "Com todas as janelas fechadas o Monitor de Sistema lê só o essencial, a cada 2 s.": "Con todas las ventanas cerradas, Monitor de Sistema lee solo lo esencial cada 2 s.",
+  "Com todas as janelas fechadas o Monitor de sistema lê só o essencial, a cada 2 s.": "Con todas las ventanas cerradas, Monitor de sistema lee solo lo esencial cada 2 s.",
   "0,5 s": "0,5 s",
   "Widget do desktop": "Widget de escritorio",
   "Mini monitor flutuante": "Mini monitor flotante",
@@ -406,10 +406,10 @@ export const ES: Dict = {
     "Se convierte en un widget flotante que puedes arrastrar adonde quieras y no desaparece al hacer clic fuera.",
   "Registro": "Registro",
   "Gravar CSV": "Grabar CSV",
-  "Um arquivo por sessão em Documentos\\kMonitor com CPU, GPU, RAM, clocks e sensores disponíveis.":
-    "Un archivo por sesión en Documentos\\kMonitor con CPU, GPU, RAM, frecuencias y sensores disponibles.",
+  "Um arquivo por sessão em Documentos\\Monitor de sistema com CPU, GPU, RAM, clocks e sensores disponíveis.":
+    "Un archivo por sesión en Documentos\\Monitor de sistema con CPU, GPU, RAM, frecuencias y sensores disponibles.",
   "Abrir pasta": "Abrir carpeta",
-  "Sair do Monitor de Sistema": "Salir de Monitor de Sistema",
+  "Sair do Monitor de sistema": "Salir de Monitor de sistema",
   "Fechar a janela só esconde o app na bandeja. Isto encerra de vez.": "Cerrar la ventana solo oculta la app en la bandeja. Esto la cierra del todo.",
   "Sair": "Salir",
 
@@ -445,7 +445,7 @@ export const ES: Dict = {
   "{n} no total": "{n} en total",
   "Monitores": "Monitores",
   "Sistema": "Sistema",
-  "via Monitor de Sistema": "vía Monitor de Sistema",
+  "via Monitor de sistema": "vía Monitor de sistema",
   "Especificações": "Especificaciones",
   "Núcleos / threads": "Núcleos / hilos",
   "Clock base": "Frecuencia base",

@@ -71,7 +71,7 @@ pub fn on_window_event(w: &tauri::Window, e: &WindowEvent) {
     let app = w.app_handle();
     let shared = app.state::<Arc<Shared>>();
     match (w.label(), e) {
-        // Closing the main window keeps Monitor de Sistema running in the tray.
+        // Closing the main window keeps Monitor de sistema running in the tray.
         ("main", WindowEvent::CloseRequested { api, .. }) => {
             api.prevent_close();
             let _ = w.hide();
@@ -97,9 +97,9 @@ pub fn on_window_event(w: &tauri::Window, e: &WindowEvent) {
 /// Tray menu labels: (open, mini, autostart, quit).
 fn tray_labels(lang: &str) -> [&'static str; 4] {
     match lang {
-        "en" => ["Open Monitor de Sistema", "Mini monitor", "Start with Windows", "Quit Monitor de Sistema"],
-        "es" => ["Abrir Monitor de Sistema", "Mini monitor", "Iniciar con Windows", "Salir de Monitor de Sistema"],
-        _ => ["Abrir Monitor de Sistema", "Mini monitor", "Iniciar com o Windows", "Sair do Monitor de Sistema"],
+        "en" => ["Open Monitor de sistema", "Mini monitor", "Start with Windows", "Quit Monitor de sistema"],
+        "es" => ["Abrir Monitor de sistema", "Mini monitor", "Iniciar con Windows", "Salir de Monitor de sistema"],
+        _ => ["Abrir Monitor de sistema", "Mini monitor", "Iniciar com o Windows", "Sair do Monitor de sistema"],
     }
 }
 
@@ -126,7 +126,7 @@ pub fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     let menu = tray_menu(app)?;
     TrayIconBuilder::with_id("tray")
         .icon(app.default_window_icon().cloned().expect("icon"))
-        .tooltip("Monitor de Sistema")
+        .tooltip("Monitor de sistema")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(move |app, ev| match ev.id().as_ref() {

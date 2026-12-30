@@ -44,5 +44,5 @@ fn main() {
             energy_report, export_energy, save_png
         ])
         .run(tauri::generate_context!())
-        .expect("erro ao iniciar o Monitor de Sistema");
+        .expect("erro ao iniciar o Monitor de sistema");
 }

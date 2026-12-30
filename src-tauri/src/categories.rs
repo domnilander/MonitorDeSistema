@@ -73,7 +73,7 @@ pub fn defaults() -> Vec<Category> {
         cat("drivers", "Drivers & Utilitários", "#a3a3a3", "chip", &[
             "nvcontainer", "nvdisplay.container", "nvidia*", "nvsphelper*", "nvbroadcast*", "amd*", "radeon*",
             "lghub*", "icue*", "razer*", "armourycrate*", "msiafterburner", "rtss", "rtsshooks*", "corsair*",
-            "kmonitor", "qtwebengineprocess", "ddm", r"\dell\", "msi center", r"\asus\", "joytokey",
+            "monitor-de-sistema", "qtwebengineprocess", "ddm", r"\dell\", "msi center", r"\asus\", "joytokey",
         ]),
         cat(SYSTEM, "Windows", "#64748b", "windows", &[r"\windows\"]),
     ]

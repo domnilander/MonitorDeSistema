@@ -1,5 +1,5 @@
 {
-  "name": "Monitor de Sistema",
+  "name": "Monitor de sistema",
   "kind": "custom",
   "cwd": ".",
   "install": "npm install",

@@ -142,7 +142,7 @@ pub fn hide_mini(app: AppHandle) {
 
 #[tauri::command]
 pub fn open_logs() {
-    let dir = dirs::document_dir().unwrap_or_else(std::env::temp_dir).join("kMonitor");
+    let dir = dirs::document_dir().unwrap_or_else(std::env::temp_dir).join("Monitor de sistema");
     let _ = std::fs::create_dir_all(&dir);
     let _ = Command::new("explorer").arg(dir).spawn();
 }
@@ -169,7 +169,7 @@ pub fn energy_report(s: S) -> EnergyReport {
     }
 }
 
-/// Exports the energy history to CSV in Documents\kMonitor and shows the folder.
+/// Exports the energy history to CSV in Documents\Monitor de sistema and shows the folder.
 #[tauri::command]
 pub fn export_energy(s: S) -> Result<String, String> {
     let price = s.settings.lock().price_per_kwh();
@@ -177,7 +177,7 @@ pub fn export_energy(s: S) -> Result<String, String> {
         s.categories.lock().iter().map(|c| (c.id.clone(), c.name.clone())).collect();
     names.insert(crate::energy::BASE.into(), "Base do PC".into());
     names.insert(crate::categories::OTHER.into(), "Outros apps".into());
-    let dir = dirs::document_dir().unwrap_or_else(std::env::temp_dir).join("kMonitor");
+    let dir = dirs::document_dir().unwrap_or_else(std::env::temp_dir).join("Monitor de sistema");
     let mut e = s.energy.lock();
     e.save();
     let out = e.export_csv(&dir, price, &names).map_err(|e| e.to_string())?;
@@ -185,14 +185,14 @@ pub fn export_energy(s: S) -> Result<String, String> {
     Ok(out.to_string_lossy().into_owned())
 }
 
-/// Saves a PNG (the shareable specs card) to Documents\kMonitor and shows it in Explorer.
+/// Saves a PNG (the shareable specs card) to Documents\Monitor de sistema and shows it in Explorer.
 #[tauri::command]
 pub fn save_png(bytes: Vec<u8>, name: String) -> Result<String, String> {
     if !bytes.starts_with(b"\x89PNG") {
         return Err("imagem inválida".into());
     }
     let safe: String = name.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-').collect();
-    let dir = dirs::document_dir().unwrap_or_else(std::env::temp_dir).join("kMonitor");
+    let dir = dirs::document_dir().unwrap_or_else(std::env::temp_dir).join("Monitor de sistema");
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let path = dir.join(format!("{}.png", if safe.is_empty() { "specs" } else { &safe }));
     std::fs::write(&path, bytes).map_err(|e| e.to_string())?;

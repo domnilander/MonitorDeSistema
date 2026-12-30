@@ -1,5 +1,5 @@
 [package]
-name = "kmonitor"
+name = "monitor-de-sistema"
 version = "0.1.0"
 edition = "2021"
 

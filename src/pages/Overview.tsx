@@ -21,7 +21,7 @@ export default function Overview({ m, go }: { m: Monitor; go: (p: "processes" | 
       <div className="page-head">
         <div className="grow">
           <h1>{t("Visão geral")}</h1>
-          <p>{t("Atualiza a cada {s} s · picos desde que o Monitor de Sistema abriu", { s: ((m.settings?.intervalMs ?? 1000) / 1000).toLocaleString(locale()) })}</p>
+          <p>{t("Atualiza a cada {s} s · picos desde que o Monitor de sistema abriu", { s: ((m.settings?.intervalMs ?? 1000) / 1000).toLocaleString(locale()) })}</p>
         </div>
       </div>
 

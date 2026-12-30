@@ -1,6 +1,6 @@
 //! The sampling loop. One thread, one sample per tick.
 //! With no window open it reads only the totals needed by the tray icon and energy history,
-//! at a slower pace, so Monitor de Sistema costs next to nothing while it sits in the tray.
+//! at a slower pace, so Monitor de sistema costs next to nothing while it sits in the tray.
 
 use std::collections::HashMap;
 use std::io::Write;
@@ -171,9 +171,9 @@ impl CsvLog {
             return;
         }
         if self.file.is_none() {
-            let dir = dirs::document_dir().unwrap_or_else(std::env::temp_dir).join("kMonitor");
+            let dir = dirs::document_dir().unwrap_or_else(std::env::temp_dir).join("Monitor de sistema");
             let _ = std::fs::create_dir_all(&dir);
-            let path = dir.join(format!("kmonitor-{}.csv", s.t / 1000));
+            let path = dir.join(format!("monitor-de-sistema-{}.csv", s.t / 1000));
             if let Ok(mut f) = std::fs::File::create(path) {
                 let _ = writeln!(f, "unix_ms,cpu_pct,cpu_mhz,cpu_temp_c,cpu_w,ram_used_gb,gpu_pct,vram_used_gb,gpu_temp_c,gpu_w");
                 self.file = Some(f);

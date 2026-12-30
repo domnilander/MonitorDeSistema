@@ -1,8 +1,8 @@
 <p align="center">
-  <img alt="Monitor de Sistema" src="assets/icon.png" width="112">
+  <img alt="Monitor de sistema" src="assets/icon.png" width="112">
 </p>
 
-<h1 align="center">Monitor de Sistema</h1>
+<h1 align="center">Monitor de sistema</h1>
 
 <p align="center">
   <b>Monitor de sistema leve e bonito para Windows: CPU, GPU, memória e os apps por trás delas.</b><br>
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img alt="Visão geral do Monitor de Sistema" src="docs/images/overview.png" width="860">
+  <img alt="Visão geral do Monitor de sistema" src="docs/images/overview.png" width="860">
 </p>
 
 ## O que ele faz
@@ -31,7 +31,7 @@
 
 Este repositório ainda não publica um instalador assinado. A configuração gera um instalador NSIS por usuário para Windows 11 x64 (Intel/AMD), sem solicitar elevação. Depois de executar o workflow `Windows installer`, baixe o artefato `monitor-de-sistema-windows-x64-nsis` na execução do GitHub Actions. Compare o arquivo `.sha256` incluído com o instalador para detectar corrupção acidental; hash não é assinatura digital, então confira também o código-fonte e a execução do Actions antes de abrir o arquivo.
 
-Ao atualizar de uma versão antiga do kMonitor que usava tarefa agendada elevada, desinstale-a em Configurações do Windows → Aplicativos e depois confira o Agendador de Tarefas; remova a tarefa `kMonitor` se ainda existir (pode exigir aprovação de administrador). O novo instalador por usuário não altera silenciosamente uma tarefa elevada já registrada.
+Se estiver substituindo uma instalação anterior que usava uma tarefa agendada elevada, desinstale-a em Configurações do Windows → Aplicativos e confira o Agendador de Tarefas para remover qualquer tarefa remanescente (pode exigir aprovação de administrador). O instalador por usuário não altera silenciosamente tarefas elevadas preexistentes.
 
 ## Como rodar o código
 
@@ -51,7 +51,8 @@ Por segurança, esta versão não instala drivers de kernel nem executa o aplica
 
 ## Onde ficam os dados
 
-Tudo fica no seu PC, em `%APPDATA%\com.kromaverso.kmonitor`: configurações, categorias, specs e o histórico de energia (`energy.json`, hora a hora, cerca de 1 MB por ano). O aplicativo não envia esses dados para servidores externos.
+Tudo fica no seu PC, em `%APPDATA%\com.kromaverso.monitor-de-sistema`: configurações, categorias, specs e o histórico de energia (`energy.json`, hora a hora, cerca de 1 MB por ano). O aplicativo não envia esses dados para servidores externos.
+Como o identificador do aplicativo mudou, ele passa a usar uma nova pasta de configurações; dados de instalações anteriores permanecem na pasta antiga e não são migrados automaticamente.
 
 Os detalhes técnicos (como a energia é dividida e a estrutura do código) estão no [README em inglês](README.md).
 

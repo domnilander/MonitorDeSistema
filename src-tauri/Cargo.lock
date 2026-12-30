@@ -1999,7 +1999,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "kmonitor"
+name = "monitor-de-sistema"
 version = "0.1.0"
 dependencies = [
  "chrono",

@@ -1,8 +1,8 @@
 <p align="center">
-  <img alt="Monitor de Sistema" src="assets/icon.png" width="112">
+  <img alt="Monitor de sistema" src="assets/icon.png" width="112">
 </p>
 
-<h1 align="center">Monitor de Sistema</h1>
+<h1 align="center">Monitor de sistema</h1>
 
 <p align="center">
   <b>A light, good-looking system monitor for Windows: CPU, GPU, memory and the apps behind them.</b><br>
@@ -14,7 +14,7 @@
   <img alt="Windows 10 · 11" src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011-0a84ff?style=flat-square&logo=windows&logoColor=white">
   <img alt="Tauri 2 · Rust" src="https://img.shields.io/badge/built%20with-Tauri%202%20%C2%B7%20Rust-24c8db?style=flat-square&logo=tauri&logoColor=white">
   <img alt="Português · English · Español" src="https://img.shields.io/badge/languages-pt%20%C2%B7%20en%20%C2%B7%20es-30d158?style=flat-square">
-  <a href="https://github.com/Kromaverso/k-monitor/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/Kromaverso/k-monitor?style=flat-square&label=download&color=0a84ff"></a>
+  <a href="https://github.com/domnilander/MonitorDeSistema/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/domnilander/MonitorDeSistema?style=flat-square&label=download&color=0a84ff"></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <img alt="Monitor de Sistema overview: CPU, GPU and memory rings, history and logical cores" src="docs/images/overview.png" width="860">
+  <img alt="Monitor de sistema overview: CPU, GPU and memory rings, history and logical cores" src="docs/images/overview.png" width="860">
   <br>
   <sub>Overview: load, temperatures, clocks and power at a glance, with a two-minute history.</sub>
 </p>
@@ -55,7 +55,7 @@
 
 ### 🌍 3 languages
 
-Português (Brasil), English and Español. Monitor de Sistema follows the Windows language, or the one you pick in Settings. The tray menu and installer follow along.
+Português (Brasil), English and Español. Monitor de sistema follows the Windows language, or the one you pick in Settings. The tray menu and installer follow along.
 
 To add a language, add a dictionary to [`src/locales.ts`](src/locales.ts) keyed by the Portuguese text, and list it in [`src/i18n.ts`](src/i18n.ts).
 
@@ -79,7 +79,7 @@ To add a language, add a dictionary to [`src/locales.ts`](src/locales.ts) keyed 
       <h3>Tray and mini monitor</h3>
       The tray icon shows CPU and GPU as live bars, or either one as a number. Click it for the mini monitor; double-click for the full app.
       <br><br>
-      Pin the mini monitor and it becomes a floating widget you can drag anywhere. Closing the main window keeps Monitor de Sistema in the tray.
+      Pin the mini monitor and it becomes a floating widget you can drag anywhere. Closing the main window keeps Monitor de sistema in the tray.
     </td>
   </tr>
   <tr>
@@ -113,7 +113,7 @@ To add a language, add a dictionary to [`src/locales.ts`](src/locales.ts) keyed 
 ## How it works
 
 ```
- ┌────────────────────── Monitor de Sistema (Rust) ─────────────────────────┐
+ ┌────────────────────── Monitor de sistema (Rust) ─────────────────────────┐
  │  sampler thread, once per second (every 2 s in the tray)                  │
  │   ├─ sysinfo ............ CPU per core, memory, processes                 │
  │   ├─ PDH counters ....... GPU usage and VRAM per process (like Task Mgr)  │
@@ -132,7 +132,7 @@ The system sampling, settings and energy history are handled locally on your PC;
 
 This repository does not yet publish a signed installer. The project is configured to build a per-user NSIS installer for Windows 11 x64 (Intel/AMD), without requesting elevation. After running the `Windows installer` workflow, download the `monitor-de-sistema-windows-x64-nsis` artifact from that GitHub Actions run. Compare the included `.sha256` sidecar with the installer to detect accidental corruption; a hash is not a code signature, so also verify the source and Actions run before opening it.
 
-When upgrading from an older kMonitor build that used an elevated scheduled task, uninstall that old build in Windows Settings → Apps, then check Task Scheduler and remove the `kMonitor` task if it remains (this may require administrator approval). The new per-user installer intentionally does not silently modify an existing elevated task.
+If you are replacing an earlier installation that used an elevated scheduled task, uninstall it in Windows Settings → Apps, then inspect Task Scheduler and remove any leftover task (this may require administrator approval). The per-user installer does not silently modify pre-existing elevated tasks.
 
 **Build from source** on Windows 11 x64 with [Rust](https://rustup.rs/), [Node.js](https://nodejs.org/) 20 or newer and the WebView2 runtime:
 
@@ -156,7 +156,8 @@ CPU usage, logical cores and frequency are available for Intel and AMD x64 throu
 - **What's estimated:** CPU power from load, and the rest of the PC as a fixed wattage. This is not a replacement for a wall power meter.
 - **By category:** CPU energy goes to categories by their share of CPU load, GPU energy by their share of GPU load. What no app uses (idle, motherboard, displays) is the **PC baseline**.
 - **Tariff:** comes set for São Paulo (Enel SP, B1 residential, ANEEL REH 3.596/2026) with the monthly tariff flag and taxes, and every value is editable.
-- **Storage:** `%APPDATA%\com.kromaverso.kmonitor\energy.json`, every hour kept (about 1 MB a year). **Export spreadsheet** writes three CSVs to `Documents\kMonitor`.
+- **Storage:** `%APPDATA%\com.kromaverso.monitor-de-sistema\energy.json`, every hour kept (about 1 MB a year). **Export spreadsheet** writes three CSVs to `Documents\Monitor de sistema`.
+Changing the application identifier creates a new settings folder; data from an earlier installation stays in its previous folder and is not migrated automatically.
 
 ## Under the hood
 

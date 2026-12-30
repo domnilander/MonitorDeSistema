@@ -69,7 +69,7 @@ export function specLines(s: Specs): Line[] {
 
 export function specText(s: Specs): string {
   const lines = specLines(s).map((l) => `${l.label}: ${l.value}${l.sub ? ` (${l.sub})` : ""}`);
-  return [t("Meu PC"), ...lines, "", t("via Monitor de Sistema")].join("\n");
+  return [t("Meu PC"), ...lines, "", t("via Monitor de sistema")].join("\n");
 }
 
 const esc = (t: string) => t.replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]!);
@@ -102,7 +102,7 @@ export function specSvg(s: Specs, logo: string): string {
   <text x="151" y="128" ${F} font-size="16" font-weight="500" fill="#8e8e93">${esc(t("Especificações"))}</text>
   <rect x="80" y="${top - 20}" width="${W - 160}" height="2" rx="1" fill="#ffffff" opacity=".12"/>
   ${rows.join("")}
-  <text x="${W - 80}" y="${H - 64}" text-anchor="end" ${F} font-size="15" font-weight="600" fill="#636366">Monitor de Sistema</text>
+  <text x="${W - 80}" y="${H - 64}" text-anchor="end" ${F} font-size="15" font-weight="600" fill="#636366">Monitor de sistema</text>
 </svg>`;
 }
 

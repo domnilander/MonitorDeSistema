@@ -13,7 +13,7 @@ const require = createRequire(new URL("../package.json", import.meta.url));
 const { Resvg } = require("@resvg/resvg-js");
 
 // Bundle the card code for Node; the sample data and the card come from the app's own sources.
-const out = join(tmpdir(), `kmonitor-share-${process.pid}.mjs`);
+const out = join(tmpdir(), `monitor-de-sistema-share-${process.pid}.mjs`);
 await build({
   stdin: {
     contents: `export { specSvg } from "./src/share.ts"; export { specs } from "./src/capture.ts"; export { setLang } from "./src/i18n.ts";`,

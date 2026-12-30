@@ -1,6 +1,6 @@
 {
-  "name": "kmonitor",
-  "productName": "Monitor de Sistema",
+  "name": "monitor-de-sistema",
+  "productName": "Monitor de sistema",
   "private": true,
   "version": "0.1.0",
   "type": "module",
