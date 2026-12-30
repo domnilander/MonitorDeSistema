@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <!-- App tile: the heart-icon design inside a rounded square (tile from 38 to 986). -->
+  <!-- Monitor de Sistema: performance gauge inside a rounded app tile. -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#04291f"/>
-      <stop offset=".55" stop-color="#0b7a52"/>
-      <stop offset="1" stop-color="#3fe3a2"/>
+      <stop offset="0" stop-color="#06243b"/>
+      <stop offset=".55" stop-color="#0b8290"/>
+      <stop offset="1" stop-color="#47e6ad"/>
     </linearGradient>
     <clipPath id="tile"><rect x="38" y="38" width="948" height="948" rx="212"/></clipPath>
   </defs>

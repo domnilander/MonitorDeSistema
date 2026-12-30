@@ -24,7 +24,7 @@ const procs: [string, string, number, number, number, number][] = [
   ["Discord", "comms", 0.7, 0.6, 520, 90], ["Slack", "comms", 0.3, 0, 410, 0], ["Spotify", "media", 0.5, 0.2, 380, 40], ["obs64", "media", 1.8, 4.5, 690, 380],
   ["Figma", "design", 1.2, 2.1, 1900, 260], ["Notion", "productivity", 0.4, 0, 560, 0], ["Claude", "ai", 0.6, 0.2, 700, 50],
   ["steam", "launchers", 0.2, 0, 210, 0], ["steamwebhelper", "launchers", 0.3, 0, 330, 0], ["nvcontainer", "drivers", 0.1, 0, 140, 0],
-  ["kMonitor", "drivers", 0.3, 0.1, 82, 12], ["dwm", "system", 1.0, 3.2, 180, 520], ["explorer", "system", 0.4, 0.3, 260, 40], ["svchost", "system", 0.6, 0, 820, 0],
+  ["Monitor de Sistema", "drivers", 0.3, 0.1, 82, 12], ["dwm", "system", 1.0, 3.2, 180, 520], ["explorer", "system", 0.4, 0.3, 260, 40], ["svchost", "system", 0.6, 0, 820, 0],
   ["MsMpEng", "system", 0.5, 0, 310, 0], ["Spooler", "other", 0, 0, 30, 0], ["PowerToys", "other", 0.2, 0, 160, 0],
 ];
 

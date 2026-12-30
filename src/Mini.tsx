@@ -20,13 +20,13 @@ export default function Mini() {
       <div className="ambient" />
       <div className="mini-head">
         <img src="/icon.png" alt="" onMouseDown={drag} />
-        <b onMouseDown={drag}>kMonitor</b>
+        <b onMouseDown={drag}>Monitor de Sistema</b>
         <span className="push" onMouseDown={drag} />
         <button className={pinned ? "on" : ""} title={pinned ? t("Soltar da tela") : t("Fixar na tela")} aria-label={t("Fixar na tela")}
           onClick={() => m.settings && m.setSettings({ ...m.settings, miniPinned: !pinned })}>
           {pinned ? <LuPinOff size={14} /> : <LuPin size={14} />}
         </button>
-        <button title={t("Abrir o kMonitor")} aria-label={t("Abrir o kMonitor")} onClick={() => { api.openMain(); if (!pinned) api.hideMini(); }}><LuMaximize2 size={13} /></button>
+        <button title={t("Abrir Monitor de Sistema")} aria-label={t("Abrir Monitor de Sistema")} onClick={() => { api.openMain(); if (!pinned) api.hideMini(); }}><LuMaximize2 size={13} /></button>
         <button title={t("Fechar")} aria-label={t("Fechar")} onClick={() => api.hideMini()}><LuX size={15} /></button>
       </div>
 

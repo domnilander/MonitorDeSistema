@@ -228,7 +228,7 @@ export default function Energy({ m }: { m: Monitor }) {
         {p?.cpuMeasured
           ? t("A CPU é medida pelo próprio processador (RAPL).")
           : t("A CPU está estimada pelo uso (*). Ative os sensores da CPU em Ajustes para medir de verdade.")}
-        {" "}{t("O registro começou quando o kMonitor foi aberto pela primeira vez e só conta o tempo com ele rodando.")} <LuPlug size={12} style={{ verticalAlign: -1 }} /> {t("Para um valor exato da tomada, use um medidor de energia.")}
+        {" "}{t("O registro começou quando o Monitor de Sistema foi aberto pela primeira vez e só conta o tempo com ele rodando.")} <LuPlug size={12} style={{ verticalAlign: -1 }} /> {t("Para um valor exato da tomada, use um medidor de energia.")}
       </div>
     </div>
   );

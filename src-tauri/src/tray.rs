@@ -90,7 +90,7 @@ pub fn update(app: &AppHandle, s: &Snapshot, style: &str) {
     let g = gpu.map(|g| g.usage).unwrap_or(0.0);
     let Some(tray) = app.tray_by_id("tray") else { return };
 
-    let mut tip = format!("kMonitor\nCPU {:.0}%", s.cpu.usage);
+    let mut tip = format!("Monitor de Sistema\nCPU {:.0}%", s.cpu.usage);
     if let Some(t) = s.cpu.temp {
         tip += &format!(" · {t:.0}°C");
     }

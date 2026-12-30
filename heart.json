@@ -1,5 +1,5 @@
 {
-  "name": "kMonitor",
+  "name": "Monitor de Sistema",
   "kind": "custom",
   "cwd": ".",
   "install": "npm install",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "kMonitor",
+  "productName": "Monitor de Sistema",
   "version": "0.1.0",
   "identifier": "com.kromaverso.kmonitor",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "kMonitor",
+        "title": "Monitor de Sistema",
         "width": 1200,
         "height": 800,
         "minWidth": 940,
@@ -32,7 +32,7 @@
       },
       {
         "label": "mini",
-        "title": "kMonitor Mini",
+        "title": "Monitor de Sistema Mini",
         "url": "index.html#mini",
         "width": 340,
         "height": 488,
@@ -61,11 +61,11 @@
       "nsis"
     ],
     "icon": [
-      "icons/32x32.png",
-      "icons/128x128.png",
-      "icons/128x128@2x.png",
-      "icons/icon.ico",
-      "icons/icon.png"
+      "icons/monitor-de-sistema/32x32.png",
+      "icons/monitor-de-sistema/128x128.png",
+      "icons/monitor-de-sistema/128x128@2x.png",
+      "icons/monitor-de-sistema/icon.ico",
+      "icons/monitor-de-sistema/icon.png"
     ],
     "windows": {
       "nsis": {

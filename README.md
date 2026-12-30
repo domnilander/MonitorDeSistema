@@ -1,8 +1,8 @@
 <p align="center">
-  <img alt="kMonitor" src="assets/icon.png" width="112">
+  <img alt="Monitor de Sistema" src="assets/icon.png" width="112">
 </p>
 
-<h1 align="center">kMonitor</h1>
+<h1 align="center">Monitor de Sistema</h1>
 
 <p align="center">
   <b>A light, good-looking system monitor for Windows: CPU, GPU, memory and the apps behind them.</b><br>
@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <img alt="kMonitor overview: CPU, GPU and memory rings, history and logical cores" src="docs/images/overview.png" width="860">
+  <img alt="Monitor de Sistema overview: CPU, GPU and memory rings, history and logical cores" src="docs/images/overview.png" width="860">
   <br>
   <sub>Overview: load, temperatures, clocks and power at a glance, with a two-minute history.</sub>
 </p>
@@ -55,7 +55,7 @@
 
 ### 🌍 3 languages
 
-Português (Brasil), English and Español. kMonitor follows the Windows language, or the one you pick in Settings. The tray menu and installer follow along.
+Português (Brasil), English and Español. Monitor de Sistema follows the Windows language, or the one you pick in Settings. The tray menu and installer follow along.
 
 To add a language, add a dictionary to [`src/locales.ts`](src/locales.ts) keyed by the Portuguese text, and list it in [`src/i18n.ts`](src/i18n.ts).
 
@@ -79,7 +79,7 @@ To add a language, add a dictionary to [`src/locales.ts`](src/locales.ts) keyed 
       <h3>Tray and mini monitor</h3>
       The tray icon shows CPU and GPU as live bars, or either one as a number. Click it for the mini monitor; double-click for the full app.
       <br><br>
-      Pin the mini monitor and it becomes a floating widget you can drag anywhere. Closing the main window keeps kMonitor in the tray.
+      Pin the mini monitor and it becomes a floating widget you can drag anywhere. Closing the main window keeps Monitor de Sistema in the tray.
     </td>
   </tr>
   <tr>
@@ -113,7 +113,7 @@ To add a language, add a dictionary to [`src/locales.ts`](src/locales.ts) keyed 
 ## How it works
 
 ```
- ┌───────────────────────────── kMonitor (Rust) ─────────────────────────────┐
+ ┌────────────────────── Monitor de Sistema (Rust) ─────────────────────────┐
  │  sampler thread, once per second (every 2 s in the tray)                  │
  │   ├─ sysinfo ............ CPU per core, memory, processes                 │
  │   ├─ PDH counters ....... GPU usage and VRAM per process (like Task Mgr)  │
@@ -130,7 +130,7 @@ The system sampling, settings and energy history are handled locally on your PC;
 
 ## Get started
 
-This repository does not yet publish a signed installer. The project is configured to build a per-user NSIS installer for Windows 11 x64 (Intel/AMD), without requesting elevation. After running the `Windows installer` workflow, download the `kMonitor-windows-x64-nsis` artifact from that GitHub Actions run. Compare the included `.sha256` sidecar with the installer to detect accidental corruption; a hash is not a code signature, so also verify the source and Actions run before opening it.
+This repository does not yet publish a signed installer. The project is configured to build a per-user NSIS installer for Windows 11 x64 (Intel/AMD), without requesting elevation. After running the `Windows installer` workflow, download the `monitor-de-sistema-windows-x64-nsis` artifact from that GitHub Actions run. Compare the included `.sha256` sidecar with the installer to detect accidental corruption; a hash is not a code signature, so also verify the source and Actions run before opening it.
 
 When upgrading from an older kMonitor build that used an elevated scheduled task, uninstall that old build in Windows Settings → Apps, then check Task Scheduler and remove the `kMonitor` task if it remains (this may require administrator approval). The new per-user installer intentionally does not silently modify an existing elevated task.
 
@@ -175,7 +175,7 @@ src-tauri/src/
 └── specs.rs             hardware inventory (WMI)
 tools/capture.mjs        renders the screenshots in docs/images
 tools/share-card.mjs     renders the shareable card example
-tools/render-icons.mjs   renders assets/icon.png and heart-icon.png from the SVGs
+tools/render-icons.mjs   renders app, frontend and kHeart icons from SVG sources
 ```
 
 To refresh the screenshots, run `npx vite` and then `node tools/capture.mjs en` and `node tools/share-card.mjs en`. The pages run on sample data in the browser, not on your PC's.

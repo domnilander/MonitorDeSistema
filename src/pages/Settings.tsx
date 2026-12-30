@@ -23,7 +23,7 @@ export default function Settings({ m }: { m: Monitor }) {
           <Toggle on={m.autostart} onChange={m.setAutostart} label={t("Iniciar com o Windows")} />
         </div>
         <div className="list-row">
-          <div className="t"><b>{t("Frequência de atualização")}</b><small>{t("Com todas as janelas fechadas o kMonitor lê só o essencial, a cada 2 s.")}</small></div>
+          <div className="t"><b>{t("Frequência de atualização")}</b><small>{t("Com todas as janelas fechadas o Monitor de Sistema lê só o essencial, a cada 2 s.")}</small></div>
           <Segmented value={String(s.intervalMs)} onChange={(v) => set({ intervalMs: Number(v) })} options={[["500", t("0,5 s")], ["1000", "1 s"], ["2000", "2 s"]]} />
         </div>
       </div>
@@ -59,7 +59,7 @@ export default function Settings({ m }: { m: Monitor }) {
 
       <div className="list" style={{ marginTop: 8 }}>
         <div className="list-row">
-          <div className="t"><b>{t("Sair do kMonitor")}</b><small>{t("Fechar a janela só esconde o app na bandeja. Isto encerra de vez.")}</small></div>
+          <div className="t"><b>{t("Sair do Monitor de Sistema")}</b><small>{t("Fechar a janela só esconde o app na bandeja. Isto encerra de vez.")}</small></div>
           <button className="btn danger" onClick={() => api.quit()}>{t("Sair")}</button>
         </div>
       </div>

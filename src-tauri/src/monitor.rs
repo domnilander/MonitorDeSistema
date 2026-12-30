@@ -1,6 +1,6 @@
 //! The sampling loop. One thread, one sample per tick.
 //! With no window open it reads only the totals needed by the tray icon and energy history,
-//! at a slower pace, so kMonitor costs next to nothing while it sits in the tray.
+//! at a slower pace, so Monitor de Sistema costs next to nothing while it sits in the tray.
 
 use std::collections::HashMap;
 use std::io::Write;

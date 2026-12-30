@@ -1,6 +1,6 @@
 //! Static hardware inventory (CPU, board, RAM sticks, GPUs, disks, displays, OS).
 //! Read through WMI via a hidden PowerShell (slow: several seconds), so the result is
-//! kept in specs.json and refreshed in the background each time kMonitor starts.
+//! kept in specs.json and refreshed in the background each time Monitor de Sistema starts.
 
 use std::os::windows::process::CommandExt;
 use std::process::Command;

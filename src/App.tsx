@@ -48,7 +48,7 @@ export default function App() {
       <div className="ambient" />
       <header className="titlebar" data-tauri-drag-region>
         <img src="/icon.png" alt="" data-tauri-drag-region />
-        <b data-tauri-drag-region>kMonitor</b>
+        <b data-tauri-drag-region>Monitor de Sistema</b>
         <span className="sub" data-tauri-drag-region>{s?.cpu.name}</span>
         <span style={{ flex: 1 }} data-tauri-drag-region />
         <button className="wc" aria-label={t("Mini monitor")} title={t("Mini monitor (clique no ícone da bandeja)")} onClick={() => { api.showMini(); win.hide(); }}>

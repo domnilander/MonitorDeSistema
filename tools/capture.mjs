@@ -12,8 +12,14 @@ const base = "http://localhost:1433/";
 const out = resolve("docs/images");
 mkdirSync(out, { recursive: true });
 
-const edge = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].find(existsSync);
-if (!edge) throw new Error("Microsoft Edge not found");
+const browser = [
+  process.env.CAPTURE_BROWSER,
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
+  "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
+].filter(Boolean).find(existsSync);
+if (!browser) throw new Error("Chromium or Microsoft Edge not found; set CAPTURE_BROWSER to its executable");
 
 const shots = [
   ["overview", "?capture=overview", 1440, 900],
@@ -30,9 +36,10 @@ for (const [name, query, w, h] of shots) {
   const file = join(out, `${name}.png`);
   rmSync(file, { force: true });
   const url = `${base}${query.replace("#", `&lang=${lang}#`)}${query.includes("#") ? "" : `&lang=${lang}`}`;
-  const profile = join(tmpdir(), `kmonitor-capture-${process.pid}-${name}`);
-  execFileSync(edge, [
+  const profile = join(tmpdir(), `monitor-de-sistema-capture-${process.pid}-${name}`);
+  execFileSync(browser, [
     "--headless", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+    ...(process.platform === "win32" ? [] : ["--no-sandbox"]),
     `--window-size=${w},${h}`, "--virtual-time-budget=5000", `--user-data-dir=${profile}`, `--screenshot=${file}`, url,
   ]);
   // Edge can return before the file is flushed.

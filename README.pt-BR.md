@@ -1,8 +1,8 @@
 <p align="center">
-  <img alt="kMonitor" src="assets/icon.png" width="112">
+  <img alt="Monitor de Sistema" src="assets/icon.png" width="112">
 </p>
 
-<h1 align="center">kMonitor</h1>
+<h1 align="center">Monitor de Sistema</h1>
 
 <p align="center">
   <b>Monitor de sistema leve e bonito para Windows: CPU, GPU, memória e os apps por trás delas.</b><br>
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img alt="Visão geral do kMonitor" src="docs/images/overview.png" width="860">
+  <img alt="Visão geral do Monitor de Sistema" src="docs/images/overview.png" width="860">
 </p>
 
 ## O que ele faz
@@ -29,7 +29,7 @@
 
 ## Instalar
 
-Este repositório ainda não publica um instalador assinado. A configuração gera um instalador NSIS por usuário para Windows 11 x64 (Intel/AMD), sem solicitar elevação. Depois de executar o workflow `Windows installer`, baixe o artefato `kMonitor-windows-x64-nsis` na execução do GitHub Actions. Compare o arquivo `.sha256` incluído com o instalador para detectar corrupção acidental; hash não é assinatura digital, então confira também o código-fonte e a execução do Actions antes de abrir o arquivo.
+Este repositório ainda não publica um instalador assinado. A configuração gera um instalador NSIS por usuário para Windows 11 x64 (Intel/AMD), sem solicitar elevação. Depois de executar o workflow `Windows installer`, baixe o artefato `monitor-de-sistema-windows-x64-nsis` na execução do GitHub Actions. Compare o arquivo `.sha256` incluído com o instalador para detectar corrupção acidental; hash não é assinatura digital, então confira também o código-fonte e a execução do Actions antes de abrir o arquivo.
 
 Ao atualizar de uma versão antiga do kMonitor que usava tarefa agendada elevada, desinstale-a em Configurações do Windows → Aplicativos e depois confira o Agendador de Tarefas; remova a tarefa `kMonitor` se ainda existir (pode exigir aprovação de administrador). O novo instalador por usuário não altera silenciosamente uma tarefa elevada já registrada.
 
