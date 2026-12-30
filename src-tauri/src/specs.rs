@@ -97,6 +97,7 @@ pub fn get(dir: &std::path::Path, force: bool) -> Result<serde_json::Value, Stri
 }
 
 /// Re-reads the inventory a little after startup so "Meu PC" opens instantly and stays current.
+#[allow(dead_code)] // A versão nativa atualiza o inventário somente quando o usuário solicita.
 pub fn refresh_in_background(dir: std::path::PathBuf) {
     std::thread::spawn(move || {
         std::thread::sleep(std::time::Duration::from_secs(8));

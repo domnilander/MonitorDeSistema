@@ -268,7 +268,7 @@ mod tests {
     fn csv_text_escapes_embedded_quotes_and_newlines() {
         assert_eq!(
             safe_csv_text(r#"=HYPERLINK("https://example.invalid")"#),
-            r#""'=HYPERLINK(""https://example.invalid"")"#
+            r#""'=HYPERLINK(""https://example.invalid"")""#
         );
         assert_eq!(
             safe_csv_text("Games;\"Work\napps\""),
@@ -278,10 +278,8 @@ mod tests {
 
     #[test]
     fn splits_energy_between_categories_and_base() {
-        let dir = std::env::temp_dir().join(format!(
-            "monitor-de-sistema-energy-{}",
-            std::process::id()
-        ));
+        let dir =
+            std::env::temp_dir().join(format!("monitor-de-sistema-energy-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let mut e = Energy::load(dir.join("energy.json"));
         // 100 W CPU split 3:1, 50 W GPU all to "unreal", 50 W rest, 100% PSU efficiency.

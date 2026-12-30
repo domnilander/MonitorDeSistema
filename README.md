@@ -1,193 +1,66 @@
-<p align="center">
-  <img alt="Monitor de sistema" src="assets/icon.png" width="112">
-</p>
+# Monitor de sistema
 
-<h1 align="center">Monitor de sistema</h1>
+<p align="center"><img alt="Logo do Monitor de sistema" src="assets/icon.png" width="112"></p>
 
-<p align="center">
-  <b>A light, good-looking system monitor for Windows: CPU, GPU, memory and the apps behind them.</b><br>
-  Processes are grouped by what they belong to, so all of Unreal Engine shows up as one line with its total.<br>
-  Lives in the tray, has a mini monitor one click away, and tracks what your PC costs in electricity.
-</p>
+Aplicativo nativo de monitoramento para Windows, escrito em Rust. A interface é exclusivamente em português brasileiro e não usa Tauri, navegador incorporado ou WebView. O crate que gera o novo programa fica em `native/`.
 
-<p align="center">
-  <img alt="Windows 10 · 11" src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011-0a84ff?style=flat-square&logo=windows&logoColor=white">
-  <img alt="Tauri 2 · Rust" src="https://img.shields.io/badge/built%20with-Tauri%202%20%C2%B7%20Rust-24c8db?style=flat-square&logo=tauri&logoColor=white">
-  <img alt="Português · English · Español" src="https://img.shields.io/badge/languages-pt%20%C2%B7%20en%20%C2%B7%20es-30d158?style=flat-square">
-  <a href="https://github.com/domnilander/MonitorDeSistema/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/domnilander/MonitorDeSistema?style=flat-square&label=download&color=0a84ff"></a>
-</p>
+## Recursos
 
-<p align="center">
-  <a href="#features"><b>Features</b></a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#get-started">Get started</a> ·
-  <a href="#cpu-data-and-safety">CPU support</a> ·
-  <a href="#energy-cost">Energy cost</a> ·
-  <a href="README.pt-BR.md">Português</a>
-</p>
+- Visão geral de CPU, memória, GPU e histórico de utilização.
+- Uso por processador lógico, processos ordenados por CPU e classificação em grupos; caminho executável disponível ao passar o ponteiro sobre o nome.
+- Uso de GPU, VRAM por adaptador e processo, temperatura, potência, clocks, ventilador e mecanismos gráficos quando o driver e o hardware disponibilizam essas informações.
+- Janela secundária de mini monitor, ícone e menu da bandeja do Windows.
+- Inventário local de hardware e histórico de energia, custo configurável e exportação de CSV em formato compatível com pt-BR.
+- Configuração, categorias e histórico armazenados no próprio computador.
 
-<p align="center">
-  <img alt="Monitor de sistema overview: CPU, GPU and memory rings, history and logical cores" src="docs/images/overview.png" width="860">
-  <br>
-  <sub>Overview: load, temperatures, clocks and power at a glance, with a two-minute history.</sub>
-</p>
+O monitor não encerra processos. Não instala driver de kernel nem solicita elevação de privilégios. A leitura complementar do inventário do Windows ocorre localmente quando solicitada pelo usuário.
 
-<table>
-  <tr>
-    <td width="25%" valign="top">
-      <h3>🧩 Grouped by app</h3>
-      Unreal Editor, its shader compilers and its helpers count as one Unreal Engine line. Same for browsers, games, dev tools and more, and you choose the rules.
-    </td>
-    <td width="25%" valign="top">
-      <h3>🪶 Light</h3>
-      A Rust core and a native WebView, about 4 MB installed. With every window closed it reads only the totals, every 2 seconds.
-    </td>
-    <td width="25%" valign="top">
-      <h3>🖥️ Intel and AMD x64</h3>
-      CPU usage, frequency, memory and processes use standard Windows APIs; GPU sensors are available when supported by the vendor driver.
-    </td>
-    <td width="25%" valign="top">
-      <h3>⚡ What it costs</h3>
-      Logs your PC's energy hour by hour and turns it into money with your local tariff, split by category.
-    </td>
-  </tr>
-</table>
+## Compatibilidade e limitações
 
-### 🌍 3 languages
+O alvo do instalador é Windows 11 x64 em processadores Intel ou AMD. As APIs padrão do Windows fornecem CPU, memória e processos. Temperatura e potência medidas da CPU não são consultadas; a potência da CPU e dos demais componentes é estimada. A potência, temperatura, clock e ventilador da GPU dependem dos sensores e do driver instalado. As estimativas de energia não substituem um medidor de tomada.
 
-Português (Brasil), English and Español. Monitor de sistema follows the Windows language, or the one you pick in Settings. The tray menu and installer follow along.
+Os arquivos da interface React/Tauri antiga permanecem no repositório como referência de investigação. Eles não são usados para compilar a versão nativa. O workflow do Windows constrói exclusivamente `native/`.
 
-To add a language, add a dictionary to [`src/locales.ts`](src/locales.ts) keyed by the Portuguese text, and list it in [`src/i18n.ts`](src/i18n.ts).
+## Privacidade e armazenamento
 
-## Features
+A versão nativa não inclui telemetria, conta, verificação automática de atualizações nem comunicação de runtime com servidores. A amostragem e o processamento são locais. O build naturalmente baixa dependências do Cargo; isso acontece durante a compilação, não como envio de dados do aplicativo em execução.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img alt="Processes grouped by category with CPU, GPU, memory and VRAM" src="docs/images/processes.png">
-      <br>
-      <sub>Processes grouped by category, with totals per group.</sub>
-      <h3>Heavy processes, grouped</h3>
-      See processes by category, by app or as a flat list, sorted by CPU, GPU, memory or VRAM. Expand a category to see its apps, and an app to see each process.
-      <br><br>
-      Right-click to move an app to another category, open its file location or end it. Helpers like a launcher's WebView inherit the category of whoever started them.
-    </td>
-    <td width="50%" valign="top">
-      <img alt="Mini monitor with CPU, GPU and RAM rings and the busiest categories" src="docs/images/mini.png" width="300">
-      <br>
-      <sub>The mini monitor, opened from the tray icon.</sub>
-      <h3>Tray and mini monitor</h3>
-      The tray icon shows CPU and GPU as live bars, or either one as a number. Click it for the mini monitor; double-click for the full app.
-      <br><br>
-      Pin the mini monitor and it becomes a floating widget you can drag anywhere. Closing the main window keeps Monitor de sistema in the tray.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img alt="Energy page with power now, cost today and this month, daily and hourly charts and cost by category" src="docs/images/energy.png">
-      <br>
-      <sub>Energy: power at the wall, cost per day, hour and category.</sub>
-      <h3>Energy and cost</h3>
-      Power right now at the wall, today's and this month's cost, a month forecast, the last 30 days and today hour by hour. The cost is split between categories, so you see what Unreal or your games cost this month.
-      <br><br>
-      Export everything to spreadsheets (per day, per hour, per category) with one click.
-    </td>
-    <td width="50%" valign="top">
-      <img alt="My PC page with processor, motherboard, graphics, memory sticks, storage and displays" src="docs/images/system.png">
-      <br>
-      <sub>My PC: the whole hardware inventory.</sub>
-      <h3>My PC, and a card to share</h3>
-      Processor, motherboard and BIOS, each graphics card, every memory stick, disks and free space, displays, network and Windows version.
-      <br><br>
-      <b>Share</b> copies the specs as text or as an image card, without the PC name, network or serial numbers.
-    </td>
-  </tr>
-</table>
+No Windows, configurações, categorias e histórico ficam em `%APPDATA%\com.kromaverso.monitor-de-sistema`. A nova versão reutiliza essa pasta para preservar os dados existentes que tenham formato compatível. O instalador instala somente em `%LOCALAPPDATA%\Programs\Monitor de sistema`; sua desinstalação não apaga a pasta de dados do usuário.
 
-<p align="center">
-  <img alt="Shareable specs card" src="docs/images/share-card.png" width="640">
-  <br>
-  <sub>The shareable specs card.</sub>
-</p>
+## Compilar e testar
 
-## How it works
+Com Rust estável instalado:
 
-```
- ┌────────────────────── Monitor de sistema (Rust) ─────────────────────────┐
- │  sampler thread, once per second (every 2 s in the tray)                  │
- │   ├─ sysinfo ............ CPU per core, memory, processes                 │
- │   ├─ PDH counters ....... GPU usage and VRAM per process (like Task Mgr)  │
- │   ├─ DXGI + NVML ........ graphics cards, temperature, power, clocks, fan │
- │   ├─ Windows APIs ....... CPU usage/frequency, memory and processes       │
- │   └─ categories ......... name / path rules, helpers inherit their parent │
- │                                                                           │
- │  energy.json ◀─ Wh per hour, per day and per category                     │
- │  tray icon   ◀─ live bars          windows ◀─ events ─▶ React UI          │
- └───────────────────────────────────────────────────────────────────────────┘
+```powershell
+cargo fmt --manifest-path native/Cargo.toml -- --check
+cargo test --manifest-path native/Cargo.toml --locked
+cargo clippy --manifest-path native/Cargo.toml --locked --all-targets -- -D warnings
+cargo run --manifest-path native/Cargo.toml --release
 ```
 
-The system sampling, settings and energy history are handled locally on your PC; the app does not need a remote service.
+Para gerar o executável Windows x64 em um ambiente Windows com as ferramentas de build MSVC:
 
-## Get started
-
-This repository does not yet publish a signed installer. The project is configured to build a per-user NSIS installer for Windows 11 x64 (Intel/AMD), without requesting elevation. After running the `Windows installer` workflow, download the `monitor-de-sistema-windows-x64-nsis` artifact from that GitHub Actions run. Compare the included `.sha256` sidecar with the installer to detect accidental corruption; a hash is not a code signature, so also verify the source and Actions run before opening it.
-
-If you are replacing an earlier installation that used an elevated scheduled task, uninstall it in Windows Settings → Apps, then inspect Task Scheduler and remove any leftover task (this may require administrator approval). The per-user installer does not silently modify pre-existing elevated tasks.
-
-**Build from source** on Windows 11 x64 with [Rust](https://rustup.rs/), [Node.js](https://nodejs.org/) 20 or newer and the WebView2 runtime:
-
-```bash
-git clone https://github.com/domnilander/MonitorDeSistema.git
-cd MonitorDeSistema
-npm install
-npm run tauri dev      # run the app
-npm run tauri build    # build the installer into src-tauri/target/release/bundle/nsis
+```powershell
+rustup target add x86_64-pc-windows-msvc
+cargo build --manifest-path native/Cargo.toml --release --locked --target x86_64-pc-windows-msvc
 ```
 
-The installer is a user-level NSIS package; it does not bundle or install a kernel driver and does not register an elevated scheduled task. The mini monitor is the desktop widget: open it from the tray or in Settings, then pin and drag it.
+Para criar o instalador manualmente, instale o Inno Setup 6.5 ou mais recente, compile o alvo MSVC acima e execute:
 
-## CPU data and safety
-
-CPU usage, logical cores and frequency are available for Intel and AMD x64 through standard Windows APIs. This build intentionally does not install kernel drivers or request administrator rights, so measured CPU temperature and package power are not provided. Energy use of the CPU is an estimate based on load, not a sensor measurement. GPU sensor availability depends on the installed vendor driver.
-
-## Energy cost
-
-- **What's measured:** GPU sensors available through vendor drivers, as well as CPU load and frequency.
-- **What's estimated:** CPU power from load, and the rest of the PC as a fixed wattage. This is not a replacement for a wall power meter.
-- **By category:** CPU energy goes to categories by their share of CPU load, GPU energy by their share of GPU load. What no app uses (idle, motherboard, displays) is the **PC baseline**.
-- **Tariff:** comes set for São Paulo (Enel SP, B1 residential, ANEEL REH 3.596/2026) with the monthly tariff flag and taxes, and every value is editable.
-- **Storage:** `%APPDATA%\com.kromaverso.monitor-de-sistema\energy.json`, every hour kept (about 1 MB a year). **Export spreadsheet** writes three CSVs to `Documents\Monitor de sistema`.
-Changing the application identifier creates a new settings folder; data from an earlier installation stays in its previous folder and is not migrated automatically.
-
-## Under the hood
-
-```
-src/                     React UI (main window and mini monitor)
-├── pages/               Overview, Processes, Categories, Energy, My PC, Settings
-├── i18n.ts, locales.ts  translations
-├── share.ts             shareable specs text and image card
-└── capture.ts           sample data for the README screenshots
-src-tauri/src/
-├── monitor.rs           the sampler
-├── gpu.rs               PDH, DXGI and NVML
-├── categories.rs        default categories and matching
-├── energy.rs            energy log, split and CSV export
-├── shell.rs, tray.rs    windows, tray menu and live tray icon
-└── specs.rs             hardware inventory (WMI)
-tools/capture.mjs        renders the screenshots in docs/images
-tools/share-card.mjs     renders the shareable card example
-tools/render-icons.mjs   copies the selected PNG logo and renders the kHeart icon
+```powershell
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=0.2.0 native/installer/MonitorDeSistema.iss
 ```
 
-To refresh the screenshots, run `npx vite` and then `node tools/capture.mjs en` and `node tools/share-card.mjs en`. The pages run on sample data in the browser, not on your PC's.
+O instalador aparece em `native/dist/`. Ele é por usuário, em português brasileiro e não solicita privilégios de administrador. O logo aprovado é usado no executável, na bandeja e no assistente de instalação.
 
-## Privacy
+## CI e download
 
-- Nothing leaves your PC. There's no account, telemetry or update check.
-- The shareable card leaves out the PC name, network and serial numbers.
+O workflow [Windows installer](.github/workflows/windows-installer.yml) testa o código, compila para `x86_64-pc-windows-msvc`, cria o instalador Inno Setup e publica o `.exe` e seu SHA-256 como artefatos da execução do GitHub Actions. O artefato permanece sujeito ao prazo de retenção do Actions.
 
----
+O instalador não é assinado por Authenticode. O SHA-256 serve para conferir integridade e não substitui assinatura, análise de segurança ou revisão do código-fonte. Confira o repositório e a execução do workflow antes de instalar; o hash do novo binário não foi enviado a serviços externos de análise.
 
-<p align="center">
-  <sub>Made by <a href="https://github.com/Kromaverso">Kromaverso</a>.</sub>
-</p>
+## Estrutura
+
+- `native/`: aplicativo nativo, coleta, estado, recursos e script Inno Setup.
+- `src-tauri/src/categories.rs`, `energy.rs`, `gpu.rs` e `specs.rs`: módulos locais compartilhados, sem dependência de Tauri na compilação nativa.
+- `src/` e os demais arquivos Tauri: implementação antiga mantida para investigação; não fazem parte do novo executável.

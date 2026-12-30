@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -12,34 +14,64 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Check out source
+      - name: Baixar o código-fonte
         uses: actions/checkout@v4
-      - name: Install Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Install Rust
+
+      - name: Instalar Rust estável para Windows x64
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-pc-windows-msvc
-      - name: Install dependencies
-        run: npm ci
-      - name: Build per-user NSIS installer
-        run: npm run tauri build -- --bundles nsis
-      - name: Write installer SHA-256
+          components: rustfmt, clippy
+
+      - name: Conferir formatação
+        run: cargo fmt --manifest-path native/Cargo.toml -- --check
+
+      - name: Executar testes
+        run: cargo test --manifest-path native/Cargo.toml --locked --target x86_64-pc-windows-msvc
+
+      - name: Executar Clippy
+        run: cargo clippy --manifest-path native/Cargo.toml --locked --all-targets --target x86_64-pc-windows-msvc -- -D warnings
+
+      - name: Compilar o programa
+        run: cargo build --manifest-path native/Cargo.toml --release --locked --target x86_64-pc-windows-msvc
+
+      - name: Instalar Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Criar instalador por usuário
         shell: pwsh
         run: |
-          Get-ChildItem src-tauri/target/release/bundle/nsis/*.exe | ForEach-Object {
-            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
-            "$hash  $($_.Name)" | Out-File -Encoding ascii "$($_.FullName).sha256"
+          $manifest = Get-Content native/Cargo.toml -Raw
+          $version = [regex]::Match($manifest, '(?m)^version\s*=\s*"([^\"]+)"').Groups[1].Value
+          if ([string]::IsNullOrWhiteSpace($version)) { throw 'Não foi possível ler a versão do Cargo.toml.' }
+
+          $iscc = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            $command = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+            if (-not $command) { throw 'ISCC.exe não foi encontrado após instalar o Inno Setup.' }
+            $iscc = $command.Source
           }
-      - name: Upload installer
+
+          & $iscc "/DAppVersion=$version" 'native/installer/MonitorDeSistema.iss'
+          if ($LASTEXITCODE -ne 0) { throw "O Inno Setup terminou com código $LASTEXITCODE." }
+
+      - name: Gerar hash SHA-256
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem 'native/dist/*.exe' | Select-Object -First 1
+          if (-not $installer) { throw 'O instalador não foi criado.' }
+          $hash = (Get-FileHash $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $($installer.Name)" | Set-Content -Encoding ascii "$($installer.FullName).sha256"
+
+      - name: Publicar artefato do instalador
         uses: actions/upload-artifact@v4
         with:
-          name: monitor-de-sistema-windows-x64-nsis
+          name: monitor-de-sistema-windows-x64
           path: |
-            src-tauri/target/release/bundle/nsis/*.exe
-            src-tauri/target/release/bundle/nsis/*.exe.sha256
+            native/dist/*.exe
+            native/dist/*.exe.sha256
           if-no-files-found: error
           retention-days: 14

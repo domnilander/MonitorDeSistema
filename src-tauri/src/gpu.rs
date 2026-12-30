@@ -35,24 +35,33 @@ impl Pdh {
         unsafe { PdhCollectQueryData(self.query) };
     }
 
+    #[allow(dead_code)] // Usado pelo monitor Tauri legado, mantido para investigação.
     pub fn value(&self, counter: isize) -> Option<f64> {
         let mut v = PDH_FMT_COUNTERVALUE::default();
         let r = unsafe { PdhGetFormattedCounterValue(counter, fmt(), None, &mut v) };
-        (r == 0 && v.CStatus <= 1).then(|| unsafe { v.Anonymous.doubleValue })
+        if r == 0 && v.CStatus <= 1 {
+            Some(unsafe { v.Anonymous.doubleValue })
+        } else {
+            None
+        }
     }
 
     /// Every instance of a wildcard counter as (instance name, value).
     pub fn array(&self, counter: isize) -> Vec<(String, f64)> {
         for _ in 0..4 {
             let (mut size, mut count) = (0u32, 0u32);
-            let r = unsafe { PdhGetFormattedCounterArrayW(counter, fmt(), &mut size, &mut count, None) };
+            let r = unsafe {
+                PdhGetFormattedCounterArrayW(counter, fmt(), &mut size, &mut count, None)
+            };
             if r != PDH_MORE_DATA {
                 return Vec::new();
             }
             // u64 storage keeps the item array correctly aligned.
             let mut buf = vec![0u64; (size as usize).div_ceil(8) + 1];
             let ptr = buf.as_mut_ptr() as *mut PDH_FMT_COUNTERVALUE_ITEM_W;
-            let r = unsafe { PdhGetFormattedCounterArrayW(counter, fmt(), &mut size, &mut count, Some(ptr)) };
+            let r = unsafe {
+                PdhGetFormattedCounterArrayW(counter, fmt(), &mut size, &mut count, Some(ptr))
+            };
             if r == PDH_MORE_DATA {
                 continue; // an instance appeared between the two calls
             }
@@ -63,7 +72,12 @@ impl Pdh {
             return items
                 .iter()
                 .filter(|it| it.FmtValue.CStatus <= 1)
-                .map(|it| unsafe { (it.szName.to_string().unwrap_or_default(), it.FmtValue.Anonymous.doubleValue) })
+                .map(|it| unsafe {
+                    (
+                        it.szName.to_string().unwrap_or_default(),
+                        it.FmtValue.Anonymous.doubleValue,
+                    )
+                })
                 .collect();
         }
         Vec::new()
@@ -90,22 +104,39 @@ pub struct Adapter {
 
 pub fn adapters() -> Vec<Adapter> {
     let mut out = Vec::new();
-    let Ok(factory) = (unsafe { CreateDXGIFactory1::<IDXGIFactory1>() }) else { return out };
+    let Ok(factory) = (unsafe { CreateDXGIFactory1::<IDXGIFactory1>() }) else {
+        return out;
+    };
     let mut i = 0;
     while let Ok(a) = unsafe { factory.EnumAdapters1(i) } {
         i += 1;
-        let Ok(d) = (unsafe { a.GetDesc1() }) else { continue };
+        let Ok(d) = (unsafe { a.GetDesc1() }) else {
+            continue;
+        };
         // Skip software adapters (Microsoft Basic Render Driver).
         if d.Flags & 2 != 0 || d.VendorId == 0x1414 {
             continue;
         }
-        let len = d.Description.iter().position(|&c| c == 0).unwrap_or(d.Description.len());
-        let name = String::from_utf16_lossy(&d.Description[..len]).trim().to_string();
-        let luid = format!("0x{:08x}_0x{:08x}", d.AdapterLuid.HighPart as u32, d.AdapterLuid.LowPart);
+        let len = d
+            .Description
+            .iter()
+            .position(|&c| c == 0)
+            .unwrap_or(d.Description.len());
+        let name = String::from_utf16_lossy(&d.Description[..len])
+            .trim()
+            .to_string();
+        let luid = format!(
+            "0x{:08x}_0x{:08x}",
+            d.AdapterLuid.HighPart as u32, d.AdapterLuid.LowPart
+        );
         if out.iter().any(|x: &Adapter| x.luid == luid) {
             continue;
         }
-        out.push(Adapter { name, luid, vram_total: d.DedicatedVideoMemory as u64 });
+        out.push(Adapter {
+            name,
+            luid,
+            vram_total: d.DedicatedVideoMemory as u64,
+        });
     }
     out
 }
@@ -124,7 +155,11 @@ fn pid_of(inst: &str) -> Option<u32> {
 fn engine_of(inst: &str) -> String {
     let t = inst.rsplit_once("engtype_").map(|x| x.1).unwrap_or("");
     let t = t.trim_end_matches(|c: char| c.is_ascii_digit() || c == '_');
-    if t.is_empty() { "Outro".into() } else { t.into() }
+    if t.is_empty() {
+        "Outro".into()
+    } else {
+        t.into()
+    }
 }
 
 #[derive(Default, Clone)]
@@ -147,9 +182,12 @@ pub struct GpuReader {
     nv_index: HashMap<String, u32>,
 }
 
+pub type AdapterEngineLoads = Vec<(String, f32)>;
+pub type AdapterUsage = (f32, u64, AdapterEngineLoads);
+
 pub struct GpuSample {
     /// Per adapter LUID: (utilisation %, VRAM used, engines sorted by load).
-    pub per_adapter: HashMap<String, (f32, u64, Vec<(String, f32)>)>,
+    pub per_adapter: HashMap<String, AdapterUsage>,
     /// Per PID: (utilisation %, VRAM used).
     pub per_pid: HashMap<u32, (f32, u64)>,
 }
@@ -188,13 +226,26 @@ impl GpuReader {
                 }
             }
         }
-        Self { pdh, engine, adapter_mem, proc_mem, adapters, nvml, nv_index }
+        Self {
+            pdh,
+            engine,
+            adapter_mem,
+            proc_mem,
+            adapters,
+            nvml,
+            nv_index,
+        }
     }
 
     pub fn sample(&self) -> GpuSample {
         let mut per_adapter = HashMap::new();
         let mut per_pid: HashMap<u32, (f32, u64)> = HashMap::new();
-        let Some(pdh) = &self.pdh else { return GpuSample { per_adapter, per_pid } };
+        let Some(pdh) = &self.pdh else {
+            return GpuSample {
+                per_adapter,
+                per_pid,
+            };
+        };
         pdh.collect();
 
         let mut by_luid_eng: HashMap<(String, String), f64> = HashMap::new();
@@ -241,20 +292,38 @@ impl GpuReader {
                 .collect();
             engines.sort_by(|x, y| y.1.total_cmp(&x.1));
             let usage = engines.first().map(|x| x.1).unwrap_or(0.0);
-            per_adapter.insert(a.luid.clone(), (usage, vram_by_luid.get(&a.luid).copied().unwrap_or(0), engines));
+            per_adapter.insert(
+                a.luid.clone(),
+                (
+                    usage,
+                    vram_by_luid.get(&a.luid).copied().unwrap_or(0),
+                    engines,
+                ),
+            );
         }
-        GpuSample { per_adapter, per_pid }
+        GpuSample {
+            per_adapter,
+            per_pid,
+        }
     }
 
     pub fn nv(&self, adapter_name: &str) -> NvStats {
-        let Some(n) = &self.nvml else { return NvStats::default() };
+        let Some(n) = &self.nvml else {
+            return NvStats::default();
+        };
         let key = adapter_name.to_ascii_lowercase();
-        let idx = self
-            .nv_index
-            .get(&key)
-            .or_else(|| self.nv_index.iter().find(|(k, _)| key.contains(k.as_str()) || k.contains(&key)).map(|x| x.1));
-        let Some(&idx) = idx else { return NvStats::default() };
-        let Ok(d) = n.device_by_index(idx) else { return NvStats::default() };
+        let idx = self.nv_index.get(&key).or_else(|| {
+            self.nv_index
+                .iter()
+                .find(|(k, _)| key.contains(k.as_str()) || k.contains(&key))
+                .map(|x| x.1)
+        });
+        let Some(&idx) = idx else {
+            return NvStats::default();
+        };
+        let Ok(d) = n.device_by_index(idx) else {
+            return NvStats::default();
+        };
         NvStats {
             temp: d.temperature(TemperatureSensor::Gpu).ok(),
             power: d.power_usage().ok().map(|mw| mw as f32 / 1000.0),
@@ -276,8 +345,14 @@ mod tests {
         assert_eq!(pid_of(i), Some(1234));
         assert_eq!(luid_of(i).as_deref(), Some("0x00000000_0x0000d1f5"));
         assert_eq!(engine_of(i), "3D");
-        assert_eq!(engine_of("pid_1_luid_0x0_0x1_phys_0_eng_5_engtype_VideoDecode"), "VideoDecode");
-        assert_eq!(luid_of("luid_0x00000000_0x0000D1F5_phys_0").as_deref(), Some("0x00000000_0x0000d1f5"));
+        assert_eq!(
+            engine_of("pid_1_luid_0x0_0x1_phys_0_eng_5_engtype_VideoDecode"),
+            "VideoDecode"
+        );
+        assert_eq!(
+            luid_of("luid_0x00000000_0x0000D1F5_phys_0").as_deref(),
+            Some("0x00000000_0x0000d1f5")
+        );
     }
 }
 
@@ -297,6 +372,8 @@ mod live {
         let r = unsafe { PdhGetFormattedCounterArrayW(c, fmt(), &mut size, &mut count, None) };
         println!("first call r={r:#x} size={size} count={count}");
         println!("array {:?}", p.array(c));
-        for a in adapters() { println!("adapter {} {}", a.name, a.luid); }
+        for a in adapters() {
+            println!("adapter {} {}", a.name, a.luid);
+        }
     }
 }
