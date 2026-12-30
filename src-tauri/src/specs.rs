@@ -73,14 +73,18 @@ pub fn get(dir: &std::path::Path, force: bool) -> Result<serde_json::Value, Stri
         if let Some(v) = CACHE.lock().clone() {
             return Ok(v);
         }
-        let saved = std::fs::read_to_string(cache_file(dir)).ok().and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok());
+        let saved = std::fs::read_to_string(cache_file(dir))
+            .ok()
+            .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok());
         if let Some(v) = saved {
             *CACHE.lock() = Some(v.clone());
             return Ok(v);
         }
     }
+    // This is an inline, read-only command; it does not need to bypass the user's
+    // PowerShell execution policy (which governs script files).
     let out = Command::new("powershell.exe")
-        .args(["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", SCRIPT])
+        .args(["-NoProfile", "-NonInteractive", "-Command", SCRIPT])
         .creation_flags(0x0800_0000) // CREATE_NO_WINDOW
         .output()
         .map_err(|e| format!("não consegui ler as specs: {e}"))?;
